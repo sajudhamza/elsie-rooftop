@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.elsierooftop.com/sitemap.xml

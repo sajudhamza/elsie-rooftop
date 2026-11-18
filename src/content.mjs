@@ -1,0 +1,214 @@
+// All site copy and data lives here. Edit this file, then run `node build.mjs`.
+
+export const venue = {
+  name: 'Elsie Rooftop',
+  street: '1412 Broadway, 25th Floor',
+  city: 'New York, NY 10018',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Elsie+Rooftop+1412+Broadway+New+York+NY+10018',
+  mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.375544447467!2d-73.986739!3d40.7537642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25980aaf10ed1%3A0x7dd52c612fe8b392!2sElsie%20Rooftop!5e0!3m2!1sen!2sus',
+  phoneMain: '(646) 834-2291',
+  phoneMainHref: 'tel:+16468342291',
+  phoneHost: '(929) 626-1126',
+  phoneHostHref: 'tel:+19296261126',
+  emailInfo: 'info@elsierooftop.com',
+  emailEvents: 'events@elsierooftop.com',
+  reserveUrl: 'https://www.opentable.com/r/elsie-rooftop-new-york',
+  ticketsUrl: 'https://tickets.elsierooftop.com/',
+  instagram: 'https://www.instagram.com/elsierooftopny/',
+  facebook: 'https://www.facebook.com/elsierooftop/',
+};
+
+// 0 = Sunday. Times are 24h; a close time past midnight is written as 24+.
+export const hours = [
+  { day: 'Monday', open: null },
+  { day: 'Tuesday', open: 17, close: 24 },
+  { day: 'Wednesday', open: 17, close: 24 },
+  { day: 'Thursday', open: 17, close: 24 },
+  { day: 'Friday', open: 17, close: 28 },
+  { day: 'Saturday', open: 11, close: 28 },
+  { day: 'Sunday', open: 11, close: 24 },
+];
+
+export const spaces = [
+  { name: 'Main Bar', img: 'space-bar-room', note: 'The marble bar under the brass helix chandelier, with arched doors out to the terraces.' },
+  { name: 'Broadway Terrace', img: 'space-broadway-terrace', note: 'Banquettes and greenery along the Broadway side, under glass.' },
+  { name: 'Times Square Terrace', img: 'space-times-square-terrace', note: 'A long, open-sided terrace looking north toward Times Square.' },
+  { name: 'Empire State Terrace', img: 'space-empire-terrace', note: 'Draped ceiling, bar seating and a straight line of sight to the Empire State Building.' },
+  { name: '39th Street Terrace', img: 'space-39th-terrace', note: 'The quiet corner: open sky, hedges and a few tables.' },
+  { name: 'Ballroom', img: 'ballroom-drapes', note: 'White drapery, lanterns and windows on three sides for seated dinners and receptions.' },
+];
+
+export const whatsOn = [
+  { name: 'Salsa on the Rooftop', when: 'Select Fridays', note: 'A live Latin band, a DJ and a lesson to start the night.' },
+  { name: 'Velvet & Vinyl', when: 'Select Saturdays', note: 'A dressed-up listening night, played from records.' },
+  { name: 'Weekend brunch', when: 'Saturdays and Sundays from 11am', note: 'All ages welcome, with a bottomless option.' },
+  { name: 'Mahjong & Martinis', when: 'Select Mondays', note: 'Tiles, tables and a martini list.' },
+];
+
+export const menus = {
+  bites: {
+    title: 'Bites',
+    groups: [
+      {
+        name: 'To share',
+        items: [
+          ['Classic Shrimp Cocktail', '28', 'chilled jumbo shrimp, house cocktail sauce, fresh lemon'],
+          ['Guacamole Tradicional', '23', 'avocado, jalapeño, cilantro, lime, corn tortilla chips'],
+          ['Red Pepper Hummus', '18', 'sundried tomato, crudités, grilled pita'],
+          ['Hamachi Crudo', '25', 'yellowtail, charred blood orange, jalapeño, cilantro'],
+          ['Cheese Plate', '23', 'purple haze goat cheese, st. andré, great hill blue, robiola bosina, honeycomb, crostini'],
+          ['Burrata de Wolfe', '21', 'slow-roasted cherry tomatoes, aged balsamic, fresh basil, grilled crostini'],
+          ['Lobster Deviled Eggs', '22', 'poached lobster, lemon zest, smoked paprika, chives'],
+          ['Beef Sliders (3)', '22', 'cheddar cheese, secret sauce, caramelized onion, lettuce, tomato'],
+          ['Watermelon Greek Salad', '19', 'seedless watermelon, heirloom cherry tomatoes, cucumber, kalamata olives, feta, mint vinaigrette'],
+          ['Margherita Flatbread', '23', 'fresh mozzarella, san marzano tomatoes, sweet basil (add pepperoni, 4)'],
+          ['Pulpo a la Plancha', '28', 'grilled spanish octopus, smoked paprika oil, peppers, olives, cherry tomatoes'],
+          ['Hawaiian Salmon Tartare', '24', 'soy-sesame dressing, mango, avocado, toasted sesame, scallion'],
+          ['Thai Chicken Kabobs (6)', '22', 'peppadews, avocado green sauce, pickles'],
+          ['Ahi Tuna Poke-Taco', '23', 'seaweed, jalapeño, aioli, ponzu'],
+        ],
+      },
+      {
+        name: 'Dessert',
+        items: [
+          ['Tiramisu', '15', 'espresso glazed ladyfingers, fresh mascarpone cream, dark chocolate drizzle'],
+          ['Molten Chocolate Lava Cake', '14', 'fresh whipped cream, seasonal berries'],
+          ['Salted Caramel Mochi', '12', 'soft mochi filled with salted caramel ice cream, caramel drizzle, sea salt'],
+        ],
+      },
+    ],
+    footnote: 'Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.',
+  },
+  beverages: {
+    title: 'Beverages',
+    groups: [
+      {
+        name: 'Signature cocktails',
+        items: [
+          ['Elsie de Wolfe', '23', 'Ketel One Cucumber & Mint, lemon, rose water, Chandon sparkling rosé'],
+          ['Blooming Hour', '23', 'Grey Goose Orange vodka, ume liqueur, crème de violette, bergamot liqueur, tonic, sparkling wine, floral ice'],
+          ['Smoked Old Fashioned', '23', 'Woodinville bourbon, earl grey tea infusion, demerara syrup, bitters'],
+          ['Kiss from a Rose', '23', 'Altamura vodka, lychee, grenadine, rose petal crown'],
+          ['The Garden Party', '23', 'Bombay Sapphire gin, muddled cucumber, basil, served crisp and cold'],
+          ['Versailles', '23', "Angel's Envy bourbon, rosemary, Canton ginger liqueur, agave"],
+          ['The Sunset', '23', 'Empress 1908 gin, house-made strawberry lemonade, soda'],
+          ['Colony Club', '23', 'Ilegal mezcal, pineapple, jalapeño infused syrup, lime'],
+          ['Dreamsicle Paloma', '23', 'Patrón Silver tequila, Cointreau, lime, ruby red grapefruit, cream soda'],
+          ['La Wolfe', '23', 'Código 1530 Blanco tequila, Aperol, fresh pineapple, frothy egg white finish, bitters'],
+          ['Free Spirit', '16', 'our non-alcoholic margarita made with Almave blue agave'],
+        ],
+      },
+      {
+        name: 'Red',
+        priceNote: 'glass / bottle',
+        items: [
+          ['Angeline Pinot Noir 2019, Mendocino, California', '18 / 85'],
+          ["Crocus L'Atelier Malbec 2018, Cahors, France", '19 / 90'],
+          ['Château La Tour de By 2020, Médoc, Bordeaux, France', '21 / 100'],
+          ['Newton Cabernet Sauvignon 2018', '18 / 80'],
+        ],
+      },
+      {
+        name: 'White',
+        priceNote: 'glass / bottle',
+        items: [
+          ['Giesen Sauvignon Blanc, Marlborough, NZ', '17 / 90'],
+          ['Altavia Pinot Grigio, Trentino-Alto Adige, Italy', '16 / 75'],
+          ['Sonoma-Cutrer Chardonnay', '19 / 95'],
+        ],
+      },
+      {
+        name: 'Sparkling, prosecco and rosé',
+        priceNote: 'glass / bottle',
+        items: [
+          ['Chandon, Napa Valley, California', '19 / 90'],
+          ['Veuve du Vernay Brut Rosé, France', '19 / 90'],
+          ['Cupcake Prosecco, Italy', '16 / 90'],
+          ['Whispering Angel Rosé', '18 / 120'],
+        ],
+      },
+      {
+        name: 'Champagne by the glass',
+        items: [
+          ['Veuve Clicquot Yellow Label, Reims, France', '31'],
+          ['Veuve Clicquot Rosé, Reims, France', '34'],
+          ['Moët & Chandon Impérial, Épernay, France', '30'],
+        ],
+      },
+      {
+        name: 'Sangria',
+        items: [
+          ['Peach Rosé Sangria', '19', 'Whispering Angel, Juliette peach liqueur, white peach, topped with prosecco'],
+          ['Mimosa Sangria', '19', 'Paul de Coste Blanc de Blancs Brut, Chambord, orange, pineapple'],
+        ],
+      },
+    ],
+  },
+  bottles: {
+    title: 'Bottles',
+    groups: [
+      { name: 'Vodka', items: [['Ketel One Botanical', '450'], ['Ketel One', '550'], ['Grey Goose', '575'], ['Grey Goose 1.5L', '975'], ['Belvedere', '575'], ['Belvedere 1.5L', '975']] },
+      { name: 'Tequila and mezcal', items: [['Don Julio Blanco', '550'], ['Don Julio Reposado', '575'], ['Don Julio Añejo', '575'], ['Don Julio 1942', '1,150'], ['Código 1530 Blanco', '550'], ['Código 1530 Rosa', '550'], ['Casamigos Blanco', '575'], ['Casamigos Reposado', '650'], ['Casamigos Añejo', '650'], ['Casamigos Mezcal', '650'], ['Patrón Silver', '575'], ['Gran Patrón Platinum', '1,150'], ['Don Julio 1942 Magnum', '2,350'], ['Gran Patrón Platinum Magnum', '2,350']] },
+      { name: 'Gin', items: [["Hendrick's", '475'], ['Tanqueray No. Ten', '575']] },
+      { name: 'Scotch and whiskey', items: [['Bulleit Bourbon', '475'], ['Bulleit Rye', '475'], ['Glenmorangie 10', '475'], ['Glenmorangie 18', '1,450'], ["Angel's Envy", '575'], ['Johnnie Walker Black', '575'], ['Johnnie Walker Blue', '1,150'], ['The Macallan Rare Cask', '1,450']] },
+      { name: 'Cognac', items: [['Hennessy VS', '575'], ['Hennessy XO', '875'], ['Rémy Martin Louis XIII', '4,500']] },
+      { name: 'Champagne, 750 ml', items: [['Moët & Chandon Impérial', '375'], ['Veuve Clicquot Yellow Label', '495'], ['Perrier-Jouët Grand Brut', '500'], ['Moët & Chandon Rosé', '600'], ['Veuve Clicquot Rosé', '600'], ['Perrier-Jouët Belle Epoque', '800'], ['Dom Pérignon', '950'], ['Louis Roederer Cristal', '1,100'], ['Dom Pérignon Rosé', '1,150'], ['Armand de Brignac Ace of Spades', '1,200'], ['Krug Grande Cuvée', '1,250'], ['Perrier-Jouët Belle Epoque Rosé', '1,450'], ['Louis Roederer Cristal Rosé', '1,600'], ['Armand de Brignac Ace of Spades Rosé', '1,650'], ['Krug Rosé', '1,700']] },
+      { name: 'Champagne, 1.5 L', items: [['Moët & Chandon Impérial', '1,000'], ['Veuve Clicquot Yellow Label', '1,050'], ['Moët & Chandon Rosé', '1,100'], ['Perrier-Jouët Belle Epoque', '1,550'], ['Dom Pérignon', '1,750'], ['Perrier-Jouët Belle Epoque Rosé', '2,450'], ['Louis Roederer Cristal', '2,500'], ['Krug Grande Cuvée', '2,650'], ['Dom Pérignon Rosé', '3,200'], ['Louis Roederer Cristal Rosé', '3,500'], ['Krug Rosé', '3,650']] },
+    ],
+  },
+};
+
+// Press: every entry was opened and read on 17 Nov 2026. Summaries are paraphrased.
+export const press = [
+  { pub: 'amNewYork', title: 'Elsie Rooftop brings cozy yet elevated vibes to Midtown', date: 'August 2025', url: 'https://www.amny.com/lifestyle/eat-and-drink/elsie-rooftop-cozy-elevated-vibes-midtown/', note: 'A feature on weekend brunch, the evening menu and Salsa Night, with managing partner Eric Biberman.', scope: 'rooftop' },
+  { pub: 'BroadwayWorld', title: 'Rooftop Season: 10 Enticing Venues in NYC', date: 'April 2026', url: 'https://www.broadwayworld.com/bwwfood-wine/article/ROOFTOP-SEASON-10-Enticing-Venues-in-NYC-20260424', note: 'Names Elsie among ten rooftops to visit, noting the art deco design, weekly events and brunch.', scope: 'rooftop' },
+  { pub: 'Time Out New York', title: 'This new luxe members-only club just opened near Bryant Park', date: 'January 2025', url: 'https://www.timeout.com/newyork/news/this-new-luxe-members-only-club-just-opened-near-bryant-park-011325', note: "Reports the opening of Wolfe's Den, the members club inside Elsie Rooftop.", scope: 'rooftop' },
+  { pub: 'Chilled Magazine', title: "NYC's New Members-Only Club Is Chic, Affordable, and All About Beverage: Meet Wolfe's Den", date: '2025', url: 'https://chilledmagazine.com/nycs-new-members-only-club-is-chic-affordable-and-all-about-beverage-meet-wolfes-den/', note: "A profile of Wolfe's Den, its drinks programme and the team behind it.", scope: 'rooftop' },
+  { pub: 'Time Out New York', title: 'Elsie Rooftop', date: 'August 2018', url: 'https://www.timeout.com/newyork/bars/elsie-rooftop', note: 'A recommended listing for the 25th-floor bar dedicated to Elsie de Wolfe.', scope: 'rooftop' },
+  { pub: 'Metropolis', title: 'This New York Rooftop Bar, Inspired by Design Legend Elsie de Wolfe, Packs in Prohibition-Era Flair', date: 'August 2018', url: 'https://metropolismag.com/projects/elsie-rooftop-new-york-design/', note: "A design profile of Delphine Mauroit's interiors: burnished mirrors, a marble bar, velvet and brass.", scope: 'rooftop' },
+  { pub: 'Business of Home', title: "World's first interior designer Elsie de Wolfe gets her own bar", date: 'August 2018', url: 'https://businessofhome.com/articles/world-s-first-interior-designer-elsie-de-wolfe-gets-her-own-bar', note: 'Opening-week coverage of the lounge and terrace and the idea of a villa on the roof.', scope: 'rooftop' },
+  { pub: 'UrbanDaddy', title: "A Stunning, Sky-Scraping '20s-Inspired Lounge", date: 'August 2018', url: 'https://www.urbandaddy.com/articles/42865/new-york/elsie-rooftop-a-stunning-sky-scraping-20s-inspired-lounge-with-david-burke-in-the-kitchen', note: 'An opening write-up of the lounge as an invitation into de Wolfe’s own penthouse.', scope: 'rooftop' },
+  { pub: 'The Infatuation', title: 'Elsie Rooftop', date: 'June 2019', url: 'https://www.theinfatuation.com/new-york/reviews/elsie-rooftop', note: 'A review that calls out the wraparound terrace as a calm escape near Times Square.', scope: 'rooftop' },
+  { pub: 'NYC Tourism', title: '10 Rooftop Bars You Should Be Drinking at This Summer', date: 'June 2019', url: 'https://www.nyctourism.com/articles/best-nyc-rooftop-bars/', note: 'Recommends Elsie for a pre-theater cocktail.', scope: 'rooftop' },
+  { pub: 'The Rooftop Guide', title: 'Elsie Rooftop', date: 'Ongoing', url: 'https://www.therooftopguide.com/rooftop-bars-in-new-york/elsie-rooftop.html', note: 'A full profile that rates Elsie as a year-round spot for after-work drinks with a view.', scope: 'rooftop' },
+  { pub: 'BroadwayWorld', title: "New York City Children's Theater To Celebrate 30th Anniversary With 2026 Gala", date: 'March 2026', url: 'https://www.broadwayworld.com/article/New-York-City-Childrens-Theater-To-Celebrate-30th-Anniversary-With-2026-Gala-20260313', note: 'Announces the theater company’s 30th anniversary gala, held at Elsie Penthouse.', scope: 'penthouse' },
+  { pub: 'The Hungry Post', title: 'The Hungry Post Sunset Party at Elsie Penthouse', date: 'April 2025', url: 'https://www.hungrypost.com/new-york/events/the-hungry-post-sunset-party-at-elsie-penthouse/', note: 'A recap of a DJ-led sunset party that took over both rooms of the 24th floor.', scope: 'penthouse' },
+];
+
+export const rooftopFaq = [
+  ['Do I need a reservation?', 'Reservations are recommended, especially for golden hour and weekends, and you can book on OpenTable. Walk-ins are welcome at the bar when there is room. For parties of 8 or more, email events@elsierooftop.com.'],
+  ['Is the rooftop open in winter or when it rains?', 'Yes. Elsie has an indoor lounge and enclosed, heated terraces, so we are open year-round.'],
+  ['Is there a dress code?', 'Business or smart casual dress is suggested.'],
+  ['Can I bring children?', 'Guests of all ages are welcome until 7pm, including weekend brunch. After 7pm Elsie Rooftop is 21 and over. Exceptions may be made for private events.'],
+  ['When is brunch?', 'Saturdays and Sundays from 11am.'],
+  ['How do I get there?', 'We are at 1412 Broadway between 39th and 40th Streets. Take the elevator to the 25th floor. Times Sq–42 St and 42 St–Bryant Pk stations are each a few minutes’ walk.'],
+  ['Is Elsie accessible?', 'Yes. The rooftop is reached by elevator and has an accessible entrance and restroom. Service animals are welcome.'],
+  ['What is Wolfe’s Den?', 'Wolfe’s Den is our members club inside Elsie Rooftop. Ask the team or email info@elsierooftop.com for membership details.'],
+];
+
+export const penthouseFaq = [
+  { group: 'The basics', items: [
+    ['Where is Elsie Penthouse?', 'On the 24th floor of 1412 Broadway, between 39th and 40th Streets in Midtown Manhattan. It sits one floor below Elsie Rooftop.'],
+    ['Is it the same place as Elsie Rooftop?', 'It is the same team and the same building, but a separate venue. The Rooftop on 25 is a bar and restaurant you can book a table at. The Penthouse on 24 is an event space with its own rooms and bar.'],
+    ['Can I walk in for a drink?', 'No. The Penthouse opens for private events and ticketed nights only. For a drink or dinner without a ticket, head upstairs to Elsie Rooftop.'],
+    ['What rooms does it have?', 'Two: the Ballroom, a large open floor with herringbone wood and a bar along one side, and the Parlor, a smaller lounge with banquettes and club chairs. They can be booked together or separately.'],
+  ] },
+  { group: 'Hosting an event', items: [
+    ['What kinds of events do you host?', 'Seated galas and dinners, weddings and receptions, corporate parties, brand launches, birthdays and DJ-led parties. Past events include a theater company’s 30th anniversary gala and New Year’s Eve.'],
+    ['How many guests can it hold?', 'It depends on the room and the layout: a seated dinner, a standing reception and a dance party each fit differently. Tell us your headcount and format and the events team will confirm what works.'],
+    ['Do you provide food and drinks?', 'Yes. Menus and bar packages are arranged with our events team when you book.'],
+    ['How do I book?', 'Send an inquiry from this site, email events@elsierooftop.com or call (929) 626-1126. Replies come through Tripleseat, our event platform, so check your spam folder if you have not heard back within 12 business hours.'],
+    ['Can I book the Penthouse and the Rooftop together?', 'Yes. Ask the events team about using both floors for one event.'],
+  ] },
+  { group: 'Ticketed nights', items: [
+    ['Where do I buy tickets?', 'On tickets.elsierooftop.com. Our signature nights sell out, so follow @elsierooftopny on Instagram for announcements.'],
+    ['Does a Penthouse ticket include the Rooftop?', 'Not always. Access is set per event, so check the ticket description before you buy.'],
+    ['Is there an age limit?', 'Ticketed night events are 21 and over. Bring a valid government-issued photo ID.'],
+    ['Is there a dress code?', 'Business or smart casual is suggested. Individual events may ask for more.'],
+    ['Is there a coat check?', 'Coat check is offered at ticketed events.'],
+  ] },
+  { group: 'Getting here', items: [
+    ['What is the nearest subway?', 'Times Sq–42 St and 42 St–Bryant Pk are each a few minutes’ walk. Bryant Park is two blocks east.'],
+    ['Is the Penthouse accessible?', 'The 24th floor is reached by elevator. If anyone in your party has specific access needs, tell the events team and we will plan for them.'],
+  ] },
+];
