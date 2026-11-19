@@ -8,6 +8,7 @@ import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouse
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
+const VER = '4'; // bump when site.css or site.js changes, so browsers fetch the new file
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const img = (name, alt, sizes = '(max-width: 860px) 100vw, 50vw', eager = false) => {
@@ -49,7 +50,7 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, jsonld }) => {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=${VER}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
 <body class="t-${theme}">
@@ -103,7 +104,7 @@ ${body}
     <div class="foot-base"><span>© ${new Date().getFullYear()} Elsie Rooftop</span><span>All ages until 7pm. 21 and over after 7pm.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${VER}" defer></script>
 </body>
 </html>
 `;
