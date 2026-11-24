@@ -3,6 +3,15 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  // A link to a section (/menus/#brunch) can land in the wrong place when the web fonts load late and
+  // shift the page, so jump again once fonts are ready.
+  if (location.hash.length > 1 && document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+  }
+
   // Mobile nav
   var btn = $('.menu-btn'), nav = $('.nav');
   if (btn && nav) {

@@ -353,3 +353,6 @@ form.inquiry .hint { font-size: .8125rem; color: var(--muted); margin: 0; max-wi
   .t-penthouse .brand img { height: 30px; }
   .t-penthouse .brand-sub { display: block; font-size: .5625rem; letter-spacing: .3em; padding: 0 0 0 2px; }
 }
+.menu-sec > .wrap > h2:has(+ .menu-intro) { margin-bottom: 16px; }
+.menu-intro { margin-bottom: clamp(24px, 4vw, 48px); max-width: 52ch; }
+.menu-group.long { break-inside: auto; }

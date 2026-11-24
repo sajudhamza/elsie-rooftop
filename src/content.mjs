@@ -41,7 +41,7 @@ export const spaces = [
 export const whatsOn = [
   { name: 'Salsa on the Rooftop', when: 'Select Fridays', note: 'A live Latin band, a DJ and a lesson to start the night.' },
   { name: 'Velvet & Vinyl', when: 'Select Saturdays', note: 'A dressed-up listening night, played from records.' },
-  { name: 'Weekend brunch', when: 'Saturdays and Sundays from 11am', note: 'All ages welcome, with a bottomless option.' },
+  { name: 'Weekend brunch', when: 'Saturdays and Sundays, 11am to 3pm', note: 'All ages welcome. Go bottomless for 90 minutes at $45 per person.' },
   { name: 'Mahjong & Martinis', when: 'Select Mondays', note: 'Tiles, tables and a martini list.' },
 ];
 
@@ -75,6 +75,33 @@ export const menus = {
           ['Molten Chocolate Lava Cake', '14', 'fresh whipped cream, seasonal berries'],
           ['Salted Caramel Mochi', '12', 'soft mochi filled with salted caramel ice cream, caramel drizzle, sea salt'],
         ],
+      },
+    ],
+    footnote: 'Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.',
+  },
+  brunch: {
+    title: 'Brunch',
+    intro: 'Saturdays and Sundays, 11am to 3pm. Go bottomless for 90 minutes at $45 per person, with mimosas, bellinis and sangrias.',
+    groups: [
+      {
+        name: 'Brunch plates',
+        items: [
+          ['The Giant Cinnamon Roll', '35', 'baked to order, brown sugar cinnamon swirl, glazed tableside'],
+          ['Croque Madame', '21', 'organic brown eggs, sourdough, ham, gruyère béchamel, chives'],
+          ['Smoked Salmon Board', '23', 'tomato, cucumber, red onion, capers, cream cheese, mini bagels'],
+          ['Avocado Toast', '18', 'sourdough, pomegranate'],
+          ['Shakshuka', '18', 'two poached eggs, feta, tomato sauce, cumin, paprika, garlic, peppers, baguette'],
+          ['Huevos Rancheros', '21', 'black beans, tortilla, fried eggs, salsa, queso fresco, pico de gallo'],
+          ['Beef Sliders (3)', '22', 'cheddar cheese, secret sauce, caramelized onion, lettuce, tomato'],
+          ['Belgian Waffle', '21', 'berries, local maple syrup, whipped cream'],
+          ['Fruit Salad', '21', 'mixed berries, melon, mint'],
+          ['Tiramisu Pancakes', '23', 'mascarpone, espresso cream'],
+          ['French Toast', '23', 'dark rum, vanilla whipped cream'],
+        ],
+      },
+      {
+        name: 'Coffee, tea and juice',
+        items: [['Coffee', '4'], ['Tea', '4'], ['Espresso', '5'], ['Juices', '6']],
       },
     ],
     footnote: 'Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.',
@@ -180,7 +207,7 @@ export const rooftopFaq = [
   ['Is the rooftop open in winter or when it rains?', 'Yes. Elsie has an indoor lounge and enclosed, heated terraces, so we are open year-round.'],
   ['Is there a dress code?', 'Business or smart casual dress is suggested.'],
   ['Can I bring children?', 'Guests of all ages are welcome until 7pm, including weekend brunch. After 7pm Elsie Rooftop is 21 and over. Exceptions may be made for private events.'],
-  ['When is brunch?', 'Saturdays and Sundays from 11am.'],
+  ['When is brunch?', 'Saturdays and Sundays from 11am to 3pm. A bottomless option with mimosas, bellinis and sangrias runs 90 minutes at $45 per person.'],
   ['How do I get there?', 'We are at 1412 Broadway between 39th and 40th Streets. Take the elevator to the 25th floor. Times Sq–42 St and 42 St–Bryant Pk stations are each a few minutes’ walk.'],
   ['Is Elsie accessible?', 'Yes. The rooftop is reached by elevator and has an accessible entrance and restroom. Service animals are welcome.'],
   ['What is Wolfe’s Den?', 'Wolfe’s Den is our members club inside Elsie Rooftop. Ask the team or email info@elsierooftop.com for membership details.'],

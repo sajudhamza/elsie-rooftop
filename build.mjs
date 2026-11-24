@@ -8,7 +8,7 @@ import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouse
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '4'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '7'; // bump when site.css or site.js changes, so browsers fetch the new file
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const img = (name, alt, sizes = '(max-width: 860px) 100vw, 50vw', eager = false) => {
@@ -277,15 +277,15 @@ ${pageHead('About Elsie Rooftop', 'A villa on the roof, named for the woman who 
 });
 
 const menuGroup = (g) => `<div class="menu-group${g.items.length > 8 ? ' long' : ''}"><h3>${esc(g.name)}${g.priceNote ? `<small>${g.priceNote}</small>` : ''}</h3><ul class="rows">${g.items.map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p">${p}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>`;
-const menuPhotos = { bites: [['sliders-martini', 'Beef sliders'], ['deviled-eggs', 'Lobster deviled eggs'], ['kabobs', 'Thai chicken kabobs with avocado green sauce'], ['crudo-wine', 'Crudo with a glass of white wine']], beverages: [['basil-coupe', 'A pale green cocktail with a basil leaf'], ['menu-cocktail', 'A coupe beside the Elsie menu'], ['orchid-highball', 'A violet highball with an orchid'], ['martini-view', 'A martini with olives against the skyline']], bottles: [['back-bar', 'Bottles on the mirrored brass back bar'], ['wine-banquette', 'White wine on a banquette table'], ['menu-reserved', 'A reserved table with a cocktail and menu'], ['disco-ball', 'A gold mirror ball above the bar']] };
+const menuPhotos = { brunch: [['cheers-table', 'A toast over a full table on the terrace'], ['toast-bites', 'Toasted bites to share'], ['table-spread', 'Plates and a cocktail on the terrace'], ['sliders-spread', 'Sliders with a cocktail']], bites: [['sliders-martini', 'Beef sliders'], ['deviled-eggs', 'Lobster deviled eggs'], ['kabobs', 'Thai chicken kabobs with avocado green sauce'], ['crudo-wine', 'Crudo with a glass of white wine']], beverages: [['basil-coupe', 'A pale green cocktail with a basil leaf'], ['menu-cocktail', 'A coupe beside the Elsie menu'], ['orchid-highball', 'A violet highball with an orchid'], ['martini-view', 'A martini with olives against the skyline']], bottles: [['back-bar', 'Bottles on the mirrored brass back bar'], ['wine-banquette', 'White wine on a banquette table'], ['menu-reserved', 'A reserved table with a cocktail and menu'], ['disco-ball', 'A gold mirror ball above the bar']] };
 
 page({
   path: '/menus/', title: 'Menus | Elsie Rooftop',
-  desc: 'Bites, signature cocktails, wine and bottle service at Elsie Rooftop in Midtown Manhattan.',
+  desc: 'Bites, weekend brunch, signature cocktails, wine and bottle service at Elsie Rooftop in Midtown Manhattan.',
   body: `
-${pageHead('Menus', 'Shareable plates, signature cocktails and bottles for the table. Prices are in US dollars.')}
+${pageHead('Menus', 'Shareable plates, weekend brunch, signature cocktails and bottles for the table. Prices are in US dollars.')}
 <nav class="tabs" aria-label="Menu sections"><div class="wrap">${Object.entries(menus).map(([k, m]) => `<a href="#${k}">${m.title}</a>`).join('')}</div></nav>
-${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><div class="wrap"><h2>${m.title}</h2><div class="menu-photos">${menuPhotos[k].map(([n, a]) => frame(n, a, 'r-11', '(max-width: 700px) 50vw, 25vw')).join('')}</div><div class="menu-cols">${m.groups.map(menuGroup).join('')}</div>${m.footnote ? `<p class="fine">${m.footnote}</p>` : ''}</div></section>`).join('')}
+${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><div class="wrap"><h2>${m.title}</h2>${m.intro ? `<p class="lede menu-intro">${esc(m.intro)}</p>` : ''}<div class="menu-photos">${menuPhotos[k].map(([n, a]) => frame(n, a, 'r-11', '(max-width: 700px) 50vw, 25vw')).join('')}</div><div class="menu-cols">${m.groups.map(menuGroup).join('')}</div>${m.footnote ? `<p class="fine">${m.footnote}</p>` : ''}</div></section>`).join('')}
 <section class="cta"><div class="wrap"><h2>Hungry yet?</h2><div class="actions" style="margin:0"><a class="btn" href="${V.reserveUrl}" rel="noopener">Reserve a table</a></div></div></section>`,
 });
 
