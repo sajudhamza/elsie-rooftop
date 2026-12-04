@@ -39,6 +39,7 @@ export const spaces = [
 ];
 
 export const whatsOn = [
+  { name: 'Elsie Rewind', when: 'Sundays from 5pm, starting December 6', note: 'The biggest hits of the ’80s, ’90s and early 2000s, with retro-inspired drink specials to match. Free with RSVP, 21 and over.', url: 'https://www.eventbrite.com/e/elsie-rewind-tickets-2005721783848', cta: 'RSVP free' },
   { name: 'Salsa on the Rooftop', when: 'Select Fridays', note: 'A live Latin band, a DJ and a lesson to start the night.' },
   { name: 'Velvet & Vinyl', when: 'Select Saturdays', note: 'A dressed-up listening night, played from records.' },
   { name: 'Weekend brunch', when: 'Saturdays and Sundays, 11am to 3pm', note: 'All ages welcome. Go bottomless for 90 minutes at $45 per person.' },

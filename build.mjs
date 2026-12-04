@@ -137,6 +137,8 @@ const inquiryForm = (subject, withSpace) => `<form class="inquiry" data-to="${V.
   <p class="hint full sent" hidden role="status">Your email app should now be open. If nothing happened, write to ${V.emailEvents} or call ${V.phoneHost}.</p>
 </form>`;
 
+const whatsOnRows = () => whatsOn.map((e) => `<li><span class="n">${e.name}</span><span class="p muted">${e.when}</span><span class="d">${e.note}${e.url ? ` <a class="link" href="${e.url}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
+
 const pages = [];
 const page = (p) => pages.push(p);
 
@@ -211,7 +213,7 @@ page({
       <p class="lede">Our calendar is filled with nights worth dressing up for. Signature events sell out, so book ahead.</p>
       <div class="actions"><a class="btn" href="${V.ticketsUrl}" rel="noopener">Get tickets</a><a class="btn btn-ghost" href="/whats-on/">See what's on</a></div>
     </div>
-    <ul class="rows">${whatsOn.map((e) => `<li><span class="n">${e.name}</span><span class="p muted">${e.when}</span><span class="d">${e.note}</span></li>`).join('')}</ul>
+    <ul class="rows">${whatsOnRows()}</ul>
   </div>
 </section>
 
@@ -291,7 +293,7 @@ ${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><di
 
 page({
   path: '/whats-on/', title: "What's on | Elsie Rooftop",
-  desc: 'Salsa on the Rooftop, Velvet & Vinyl, weekend brunch and seasonal parties at Elsie Rooftop and Elsie Penthouse.',
+  desc: 'Elsie Rewind on Sundays, Salsa on the Rooftop, Velvet & Vinyl, weekend brunch and seasonal parties at Elsie Rooftop and Elsie Penthouse.',
   body: `
 ${pageHead("What's on", 'From Salsa on the Rooftop to Velvet & Vinyl, our calendar is filled with nights worth dressing up for.', 'friends-terrace', 'Two friends laughing over spritzes on the terrace')}
 <section class="sec">
@@ -301,7 +303,7 @@ ${pageHead("What's on", 'From Salsa on the Rooftop to Velvet & Vinyl, our calend
       <p class="lede">Dates change with the season. Tickets and the full calendar live on our ticketing page, and signature events sell out.</p>
       <div class="actions"><a class="btn" href="${V.ticketsUrl}" rel="noopener">See dates and tickets</a><a class="btn btn-ghost" href="${V.instagram}" rel="noopener">Follow on Instagram</a></div>
     </div>
-    <ul class="rows">${whatsOn.map((e) => `<li><span class="n">${e.name}</span><span class="p muted">${e.when}</span><span class="d">${e.note}</span></li>`).join('')}</ul>
+    <ul class="rows">${whatsOnRows()}</ul>
   </div>
 </section>
 <section class="sec sec-alt">
