@@ -8,7 +8,7 @@ import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouse
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '8'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '9'; // bump when site.css or site.js changes, so browsers fetch the new file
 const promoAttr = () => (promo && Date.now() < Date.parse(promo.until) ? ` data-promo="${JSON.stringify(promo).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 

@@ -33,6 +33,60 @@
     } catch (e) { /* no pop-up */ }
   }
 
+  // Accessibility toolbar: a floating button that opens display options. Choices are remembered per browser.
+  (function () {
+    var root = document.documentElement, KEY = 'a11y-prefs', prefs = { size: 0 };
+    try { prefs = JSON.parse(localStorage.getItem(KEY)) || prefs; } catch (e) { /* storage blocked */ }
+    var toggles = [
+      ['contrast', 'High contrast'],
+      ['links', 'Highlight links and buttons'],
+      ['titles', 'Mark headings'],
+      ['font', 'Readable font'],
+      ['motion', 'Stop animations'],
+    ];
+    var apply = function () {
+      toggles.forEach(function (t) { root.classList.toggle('a11y-' + t[0], !!prefs[t[0]]); });
+      root.style.fontSize = prefs.size ? (100 + prefs.size * 12.5) + '%' : '';
+      try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* storage blocked */ }
+    };
+    apply();
+
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'a11y-btn';
+    btn.setAttribute('aria-label', 'Accessibility options'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'a11y-panel');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M4.5 8.6c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3"/><path d="M12 9.9v5.2M12 15.1l-3.2 5.9M12 15.1l3.2 5.9"/></svg>';
+    var panel = document.createElement('div');
+    panel.id = 'a11y-panel'; panel.className = 'a11y-panel'; panel.hidden = true;
+    panel.setAttribute('role', 'region'); panel.setAttribute('aria-label', 'Accessibility options');
+    panel.innerHTML = '<div class="a11y-head"><strong>Accessibility</strong><button type="button" data-a11y="close" aria-label="Close accessibility options">\u00d7</button></div>' +
+      '<div class="a11y-size"><span>Text size</span><button type="button" data-a11y="smaller" aria-label="Decrease text size">A\u2212</button><button type="button" data-a11y="larger" aria-label="Increase text size">A+</button></div>' +
+      toggles.map(function (t) { return '<button type="button" class="a11y-opt" data-a11y="' + t[0] + '" aria-pressed="false">' + t[1] + '</button>'; }).join('') +
+      '<button type="button" class="a11y-reset" data-a11y="reset">Reset</button>';
+    document.body.appendChild(btn); document.body.appendChild(panel);
+
+    var sync = function () {
+      toggles.forEach(function (t) { $('[data-a11y="' + t[0] + '"]', panel).setAttribute('aria-pressed', prefs[t[0]] ? 'true' : 'false'); });
+      $('[data-a11y="smaller"]', panel).disabled = (prefs.size || 0) <= 0;
+      $('[data-a11y="larger"]', panel).disabled = (prefs.size || 0) >= 4;
+    };
+    var setOpen = function (open) {
+      panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { sync(); $('[data-a11y="close"]', panel).focus(); } else { btn.focus(); }
+    };
+    btn.addEventListener('click', function () { setOpen(panel.hidden); });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    panel.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-a11y]'); if (!b) return;
+      var k = b.getAttribute('data-a11y');
+      if (k === 'close') return setOpen(false);
+      if (k === 'reset') prefs = { size: 0 };
+      else if (k === 'larger') prefs.size = Math.min(4, (prefs.size || 0) + 1);
+      else if (k === 'smaller') prefs.size = Math.max(0, (prefs.size || 0) - 1);
+      else prefs[k] = !prefs[k];
+      apply(); sync();
+    });
+  })();
+
   // Mobile nav
   var btn = $('.menu-btn'), nav = $('.nav');
   if (btn && nav) {
