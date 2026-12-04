@@ -3,12 +3,13 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouseFaq } from './src/content.mjs';
+import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouseFaq, promo } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '7'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '8'; // bump when site.css or site.js changes, so browsers fetch the new file
+const promoAttr = () => (promo && Date.now() < Date.parse(promo.until) ? ` data-promo="${JSON.stringify(promo).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const img = (name, alt, sizes = '(max-width: 860px) 100vw, 50vw', eager = false) => {
@@ -53,7 +54,7 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, jsonld }) => {
 <link rel="stylesheet" href="/assets/site.css?v=${VER}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
-<body class="t-${theme}">
+<body class="t-${theme}"${promoAttr()}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">

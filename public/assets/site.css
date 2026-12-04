@@ -356,3 +356,11 @@ form.inquiry .hint { font-size: .8125rem; color: var(--muted); margin: 0; max-wi
 .menu-sec > .wrap > h2:has(+ .menu-intro) { margin-bottom: 16px; }
 .menu-intro { margin-bottom: clamp(24px, 4vw, 48px); max-width: 52ch; }
 .menu-group.long { break-inside: auto; }
+
+/* Site-wide pop-up */
+dialog.promo { border: 0; padding: 0; background: transparent; overflow: visible; max-width: min(92vw, 460px); }
+dialog.promo::backdrop { background: rgba(0, 0, 0, .72); }
+dialog.promo a { display: block; }
+dialog.promo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 86vh; margin: 0 auto; }
+.promo-close { position: absolute; top: -14px; right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: #14231d; color: #fff; font: 400 1.6rem/1 var(--text); cursor: pointer; }
+@media (max-width: 520px) { .promo-close { top: -10px; right: -6px; } }

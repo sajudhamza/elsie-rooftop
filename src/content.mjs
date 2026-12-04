@@ -240,3 +240,14 @@ export const penthouseFaq = [
     ['Is the Penthouse accessible?', 'The 24th floor is reached by elevator. If anyone in your party has specific access needs, tell the events team and we will plan for them.'],
   ] },
 ];
+
+// Site-wide pop-up. It shows on every page until `until` (New York time), then stops by itself.
+// After a visitor closes it, it stays away for a day. Set to null to turn it off.
+export const promo = {
+  id: 'nye-2026',
+  image: '/assets/img/nye-flyer.webp',
+  alt: "New Year's Eve rooftop party at Elsie Rooftop, presented by NewYears.com: live DJ, open bar, 21 and over, VIP tables. For more information visit newyears.com or call 212-NEW-YEAR (212-639-9327).",
+  url: 'https://www.newyears.com/e/elsie-rooftop-nyc?affiliate=elsie',
+  label: "Get New Year's Eve tickets",
+  until: '2027-01-01T04:00:00-05:00',
+};

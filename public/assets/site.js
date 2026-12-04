@@ -12,6 +12,27 @@
     });
   }
 
+  // Site-wide pop-up (set in src/content.mjs). Stops by itself once its end time has passed.
+  var promoRaw = document.body.getAttribute('data-promo');
+  if (promoRaw && typeof HTMLDialogElement !== 'undefined') {
+    try {
+      var promo = JSON.parse(promoRaw), key = 'promo-closed-' + promo.id, closedAt = 0;
+      try { closedAt = parseInt(localStorage.getItem(key) || '0', 10); } catch (e) { /* storage blocked */ }
+      if (Date.now() < Date.parse(promo.until) && Date.now() - closedAt > 24 * 60 * 60 * 1000) {
+        var pd = document.createElement('dialog');
+        pd.className = 'promo';
+        pd.setAttribute('aria-label', promo.label);
+        pd.innerHTML = '<button type="button" class="promo-close" aria-label="Close">\u00d7</button><a target="_blank" rel="noopener"><img width="900" height="1350"></a>';
+        $('a', pd).href = promo.url;
+        $('img', pd).src = promo.image; $('img', pd).alt = promo.alt;
+        document.body.appendChild(pd);
+        pd.addEventListener('close', function () { try { localStorage.setItem(key, String(Date.now())); } catch (e) { /* storage blocked */ } });
+        pd.addEventListener('click', function (e) { if (e.target === pd || e.target.classList.contains('promo-close')) pd.close(); });
+        $('img', pd).addEventListener('load', function () { if (!pd.open) pd.showModal(); });
+      }
+    } catch (e) { /* no pop-up */ }
+  }
+
   // Mobile nav
   var btn = $('.menu-btn'), nav = $('.nav');
   if (btn && nav) {
