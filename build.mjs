@@ -102,7 +102,7 @@ ${body}
         </ul>
       </div>
     </div>
-    <div class="foot-base"><span>© ${new Date().getFullYear()} Elsie Rooftop</span><span>All ages until 7pm. 21 and over after 7pm.</span></div>
+    <div class="foot-base"><span>© ${new Date().getFullYear()} Elsie Rooftop</span><span>All ages until 7pm. 21 and over after 7pm.</span><span>Powered by The Wiry</span></div>
   </div>
 </footer>
 <script src="/assets/site.js?v=${VER}" defer></script>
