@@ -3,12 +3,13 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE, graphFor, menuLd, eventsLd, faqLd as faqNode, robotsTxt, llmsTxt } from './src/seo.mjs';
 import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouseFaq, promo } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '9'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '10'; // bump when site.css or site.js changes, so browsers fetch the new file
 const promoAttr = () => (promo && Date.now() < Date.parse(promo.until) ? ` data-promo="${JSON.stringify(promo).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -31,7 +32,8 @@ const NAV = {
   penthouse: [['The space', '/penthouse/#space'], ['Events', '/penthouse/events/'], ['Gallery', '/penthouse/gallery/'], ['Press', '/penthouse/press/'], ['FAQ', '/penthouse/faq/']],
 };
 
-const layout = ({ theme = 'rooftop', path, title, desc, body, jsonld }) => {
+const layout = ({ theme = 'rooftop', path, title, desc, body, extraLd = [] }) => {
+  const jsonld = graphFor({ theme, path, title, desc, extra: extraLd });
   const isPh = theme === 'penthouse';
   const cta = isPh ? `<a class="btn btn-brass" href="/penthouse/inquire/">Inquire</a>` : `<a class="btn btn-brass" href="${V.reserveUrl}" rel="noopener">Reserve</a>`;
   return `<!doctype html>
@@ -45,6 +47,14 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, jsonld }) => {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.elsierooftop.com${path}">
+<meta property="og:site_name" content="Elsie Rooftop">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="US-NY">
+<meta name="geo.placename" content="New York">
+<meta name="geo.position" content="40.7537642;-73.986739">
 <meta property="og:image" content="https://www.elsierooftop.com/assets/img/${isPh ? 'ph-lounge' : 'bar-chandelier'}-1800.webp">
 <meta name="theme-color" content="${isPh ? '#120b08' : '#12352b'}">
 <link rel="icon" href="/assets/img/favicon.png">
@@ -52,7 +62,7 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, jsonld }) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=${VER}">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="t-${theme}"${promoAttr()}>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +95,7 @@ ${body}
       </div>
       <div>
         <h3>Rooftop, floor 25</h3>
-        <ul>${NAV.rooftop.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+        <ul>${NAV.rooftop.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="/faq/">FAQ</a></li></ul>
       </div>
       <div>
         <h3>Penthouse, floor 24</h3>
@@ -146,9 +156,8 @@ const page = (p) => pages.push(p);
 /* ---------- ROOFTOP ---------- */
 
 page({
-  path: '/', title: 'Elsie Rooftop | Midtown NYC rooftop bar and event space',
-  desc: 'A rooftop bar and event space 25 stories above Midtown Manhattan, near Bryant Park. Cocktails, shareable plates, skyline views and the Elsie Penthouse one floor below.',
-  jsonld: { '@context': 'https://schema.org', '@type': 'BarOrPub', name: 'Elsie Rooftop', url: 'https://www.elsierooftop.com/', telephone: '+1-646-834-2291', address: { '@type': 'PostalAddress', streetAddress: '1412 Broadway, 25th Floor', addressLocality: 'New York', addressRegion: 'NY', postalCode: '10018', addressCountry: 'US' }, sameAs: [V.instagram, V.facebook], acceptsReservations: V.reserveUrl },
+  path: '/', title: 'Elsie Rooftop | Rooftop Bar in Midtown Manhattan, NYC',
+  desc: 'Year-round rooftop bar and event space on the 25th floor of 1412 Broadway in Midtown Manhattan, near Bryant Park and Times Square. Cocktails, brunch and skyline views.',
   body: `
 <section class="hero">
   <div class="hero-copy">
@@ -218,6 +227,25 @@ page({
   </div>
 </section>
 
+<section class="sec sec-alt" id="at-a-glance">
+  <div class="wrap">
+    <div class="sec-head"><h2>Elsie Rooftop at a glance</h2><p>The short version, for planning a night out in Midtown.</p></div>
+    <dl class="glance">
+      <div><dt>What it is</dt><dd>A year-round rooftop bar, cocktail lounge and event space named for the decorator Elsie de Wolfe.</dd></div>
+      <div><dt>Where</dt><dd>${V.street}, ${V.city}, between 39th and 40th Streets in Midtown Manhattan. Two blocks from Bryant Park and a short walk from Times Square.</dd></div>
+      <div><dt>Hours</dt><dd>Tuesday to Thursday 5pm to 12am. Friday 5pm to 4am. Saturday 11am to 4am. Sunday 11am to 12am. Closed Mondays.</dd></div>
+      <div><dt>The view</dt><dd>The Midtown skyline from wraparound terraces, including the Empire State Building.</dd></div>
+      <div><dt>All seasons</dt><dd>An indoor lounge plus enclosed, heated terraces, so the roof is open in winter and in the rain.</dd></div>
+      <div><dt>Drinks and food</dt><dd>Signature cocktails at $23, shareable plates from $12 to $28, wine, champagne and bottle service.</dd></div>
+      <div><dt>Brunch</dt><dd>Saturdays and Sundays, 11am to 3pm, with a 90-minute bottomless option at $45 per person.</dd></div>
+      <div><dt>Age and dress</dt><dd>All ages until 7pm, 21 and over after. Business or smart casual dress is suggested.</dd></div>
+      <div><dt>Reservations</dt><dd>Book on <a class="link" href="${V.reserveUrl}" rel="noopener">OpenTable</a> or call <a class="link" href="${V.phoneMainHref}">${V.phoneMain}</a>. Parties of 8 or more: <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a>.</dd></div>
+      <div><dt>Private events</dt><dd>Six spaces on the roof and the Elsie Penthouse on the 24th floor, for dinners, weddings and corporate parties.</dd></div>
+    </dl>
+    <div class="actions"><a class="link" href="/faq/">More questions answered</a></div>
+  </div>
+</section>
+
 <section class="sec sec-dark">
   <div class="wrap">
     <div class="sec-head"><h2>In the press</h2><a class="link" href="/press/">Read the coverage</a></div>
@@ -240,7 +268,7 @@ page({
 });
 
 page({
-  path: '/about/', title: 'About | Elsie Rooftop',
+  path: '/about/', title: 'About Elsie Rooftop | Midtown NYC Rooftop Bar near Bryant Park',
   desc: 'Elsie Rooftop pays homage to Elsie de Wolfe, the world’s most famous decorator, 25 stories above Midtown near Bryant Park.',
   body: `
 ${pageHead('About Elsie Rooftop', 'A villa on the roof, named for the woman who invented interior decorating and never missed a party.', 'garden-banquettes', 'The covered terrace with banquettes under hanging ferns and the Midtown skyline through the windows')}
@@ -283,7 +311,7 @@ const menuGroup = (g) => `<div class="menu-group${g.items.length > 8 ? ' long' :
 const menuPhotos = { brunch: [['cheers-table', 'A toast over a full table on the terrace'], ['toast-bites', 'Toasted bites to share'], ['table-spread', 'Plates and a cocktail on the terrace'], ['sliders-spread', 'Sliders with a cocktail']], bites: [['sliders-martini', 'Beef sliders'], ['deviled-eggs', 'Lobster deviled eggs'], ['kabobs', 'Thai chicken kabobs with avocado green sauce'], ['crudo-wine', 'Crudo with a glass of white wine']], beverages: [['basil-coupe', 'A pale green cocktail with a basil leaf'], ['menu-cocktail', 'A coupe beside the Elsie menu'], ['orchid-highball', 'A violet highball with an orchid'], ['martini-view', 'A martini with olives against the skyline']], bottles: [['back-bar', 'Bottles on the mirrored brass back bar'], ['wine-banquette', 'White wine on a banquette table'], ['menu-reserved', 'A reserved table with a cocktail and menu'], ['disco-ball', 'A gold mirror ball above the bar']] };
 
 page({
-  path: '/menus/', title: 'Menus | Elsie Rooftop',
+  path: '/menus/', title: 'Menus: Cocktails, Bites, Brunch and Bottle Service | Elsie Rooftop NYC', extraLd: [menuLd()],
   desc: 'Bites, weekend brunch, signature cocktails, wine and bottle service at Elsie Rooftop in Midtown Manhattan.',
   body: `
 ${pageHead('Menus', 'Shareable plates, weekend brunch, signature cocktails and bottles for the table. Prices are in US dollars.')}
@@ -293,7 +321,7 @@ ${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><di
 });
 
 page({
-  path: '/whats-on/', title: "What's on | Elsie Rooftop",
+  path: '/whats-on/', title: "What's On: Rooftop Events and Parties in Midtown NYC | Elsie Rooftop", extraLd: eventsLd(),
   desc: 'Elsie Rewind on Sundays, Salsa on the Rooftop, Velvet & Vinyl, weekend brunch and seasonal parties at Elsie Rooftop and Elsie Penthouse.',
   body: `
 ${pageHead("What's on", 'From Salsa on the Rooftop to Velvet & Vinyl, our calendar is filled with nights worth dressing up for.', 'friends-terrace', 'Two friends laughing over spritzes on the terrace')}
@@ -321,7 +349,7 @@ ${pageHead("What's on", 'From Salsa on the Rooftop to Velvet & Vinyl, our calend
 });
 
 page({
-  path: '/private-events/', title: 'Private events | Elsie Rooftop',
+  path: '/private-events/', title: 'Private Events: Rooftop Event Space in Midtown Manhattan | Elsie Rooftop',
   desc: 'Host a private event at Elsie Rooftop or Elsie Penthouse in Midtown NYC: six rooftop spaces and a 24th-floor event floor for dinners, weddings and corporate parties.',
   body: `
 ${pageHead('Host the unforgettable', 'Six spaces on the roof and a full event floor below, for anything from an intimate dinner to a full-scale wedding.', 'party-bar', 'Guests mingling by the main bar during a private event')}
@@ -373,7 +401,7 @@ const galleryPh = [
 const masonry = (items) => `<div class="masonry">${items.map(([n, a, c]) => `<button type="button" data-full="/assets/img/${n}-1800.webp"${c ? ` data-cat="${c}"` : ''} aria-label="View larger: ${esc(a)}">${img(n, a, '(max-width: 480px) 100vw, (max-width: 900px) 50vw, 33vw')}</button>`).join('')}</div>`;
 
 page({
-  path: '/gallery/', title: 'Gallery | Elsie Rooftop',
+  path: '/gallery/', title: 'Photos of Elsie Rooftop | Midtown NYC Rooftop Bar',
   desc: 'Photos of Elsie Rooftop: the bar, the terraces, the ballroom, cocktails and food.',
   body: `
 ${pageHead('Gallery', 'The bar, the terraces, the plates and the people.')}
@@ -385,7 +413,7 @@ ${pageHead('Gallery', 'The bar, the terraces, the plates and the people.')}
 });
 
 page({
-  path: '/press/', title: 'Press | Elsie Rooftop',
+  path: '/press/', title: 'Press Coverage of Elsie Rooftop | Midtown NYC Rooftop Bar',
   desc: 'Press coverage of Elsie Rooftop from Time Out New York, amNewYork, BroadwayWorld, Metropolis, The Infatuation and more.',
   body: `
 ${pageHead('Press', 'What has been written about Elsie since the doors opened in 2018.')}
@@ -399,9 +427,8 @@ ${pageHead('Press', 'What has been written about Elsie since the doors opened in
 });
 
 page({
-  path: '/hours-location/', title: 'Hours and location | Elsie Rooftop',
+  path: '/hours-location/', title: 'Hours, Location and Directions | Elsie Rooftop, 1412 Broadway NYC',
   desc: 'Elsie Rooftop is at 1412 Broadway, 25th floor, New York, NY 10018. Open Tuesday to Sunday. Hours, directions, contact details and common questions.',
-  jsonld: faqLd(rooftopFaq),
   body: `
 ${pageHead('Hours and location', `${V.street}, ${V.city}`)}
 <section class="sec" data-hours="${hoursJson}">
@@ -436,10 +463,23 @@ ${pageHead('Hours and location', `${V.street}, ${V.city}`)}
 </section>
 <section class="sec" id="faq">
   <div class="wrap faq-layout">
-    <aside><h2>Good to know</h2></aside>
-    <div>${faqItems(rooftopFaq)}</div>
+    <aside><h2>Good to know</h2><p style="margin-top:16px"><a class="link" href="/faq/">All ${rooftopFaq.length} questions</a></p></aside>
+    <div>${faqItems(rooftopFaq.slice(2, 9))}</div>
   </div>
 </section>`,
+});
+
+page({
+  path: '/faq/', title: 'Elsie Rooftop FAQ | Hours, Prices, Dress Code and Reservations',
+  desc: 'Answers about Elsie Rooftop in Midtown Manhattan: where it is, hours, prices, views, brunch, dress code, age policy, reservations, private events and how to get there.',
+  extraLd: [faqNode(rooftopFaq)],
+  body: `
+${pageHead('Questions about Elsie Rooftop', 'Hours, prices, the view, brunch, reservations and getting here.')}
+<section class="sec"><div class="wrap faq-layout">
+  <aside><p class="muted">Reservations ${V.phoneMain}<br>${V.emailInfo}</p><p style="margin-top:20px"><a class="link" href="/penthouse/faq/">Elsie Penthouse questions</a></p></aside>
+  <div>${rooftopFaq.map(([q, a]) => `<details class="qa" open><summary><h2 class="qa-q">${esc(q)}</h2></summary><p>${esc(a)}</p></details>`).join('')}</div>
+</div></section>
+<section class="cta"><div class="wrap"><h2>Ready to come up?</h2><div class="actions" style="margin:0"><a class="btn" href="${V.reserveUrl}" rel="noopener">Reserve a table</a></div></div></section>`,
 });
 
 /* ---------- PENTHOUSE (sub-site at /penthouse/) ---------- */
@@ -448,9 +488,8 @@ const phPress = press.filter((p) => p.scope === 'penthouse');
 const allPhFaq = penthouseFaq.flatMap((g) => g.items);
 
 page({
-  theme: 'penthouse', path: '/penthouse/', title: 'Elsie Penthouse | Event space on the 24th floor, Midtown NYC',
+  theme: 'penthouse', path: '/penthouse/', title: 'Elsie Penthouse | Private Event Space in Midtown Manhattan, NYC',
   desc: 'Elsie Penthouse is a private event floor at 1412 Broadway, one floor below Elsie Rooftop: a ballroom and a parlor for galas, weddings, corporate events and ticketed nights.',
-  jsonld: { '@context': 'https://schema.org', '@type': 'EventVenue', name: 'Elsie Penthouse', url: 'https://www.elsierooftop.com/penthouse/', telephone: '+1-929-626-1126', address: { '@type': 'PostalAddress', streetAddress: '1412 Broadway, 24th Floor', addressLocality: 'New York', addressRegion: 'NY', postalCode: '10018', addressCountry: 'US' } },
   body: `
 <section class="hero">
   <div class="hero-copy">
@@ -522,7 +561,7 @@ page({
 });
 
 page({
-  theme: 'penthouse', path: '/penthouse/events/', title: 'Events | Elsie Penthouse',
+  theme: 'penthouse', path: '/penthouse/events/', title: 'Weddings, Galas and Corporate Events | Elsie Penthouse NYC',
   desc: 'Weddings, galas, corporate events and ticketed nights at Elsie Penthouse, the 24th-floor event space below Elsie Rooftop.',
   body: `
 ${pageHead('Events at the Penthouse', 'Private events most nights, and a few signature parties of our own.', 'ph-party', 'Guests dancing at a party in the Penthouse')}
@@ -555,7 +594,7 @@ ${pageHead('Events at the Penthouse', 'Private events most nights, and a few sig
 });
 
 page({
-  theme: 'penthouse', path: '/penthouse/gallery/', title: 'Gallery | Elsie Penthouse',
+  theme: 'penthouse', path: '/penthouse/gallery/', title: 'Photos of Elsie Penthouse | Midtown NYC Event Space',
   desc: 'Photos of Elsie Penthouse: the Ballroom, the Parlor, the bar, the hallway and a party in full swing.',
   body: `
 ${pageHead('Penthouse gallery', 'The Ballroom, the Parlor, the bar and the way in.')}
@@ -563,8 +602,8 @@ ${pageHead('Penthouse gallery', 'The Ballroom, the Parlor, the bar and the way i
 });
 
 page({
-  theme: 'penthouse', path: '/penthouse/press/', title: 'Press | Elsie Penthouse',
-  desc: 'Press coverage of Elsie Penthouse and Elsie Rooftop.',
+  theme: 'penthouse', path: '/penthouse/press/', title: 'Press | Elsie Penthouse, Midtown NYC Event Space',
+  desc: 'Press coverage of Elsie Penthouse, the 24th-floor event space in Midtown Manhattan, and of Elsie Rooftop one floor above.',
   body: `
 ${pageHead('Press', 'Coverage of the Penthouse, and of the Rooftop one floor up.')}
 <section class="sec"><div class="wrap">
@@ -575,9 +614,9 @@ ${pageHead('Press', 'Coverage of the Penthouse, and of the Rooftop one floor up.
 });
 
 page({
-  theme: 'penthouse', path: '/penthouse/faq/', title: 'FAQ | Elsie Penthouse',
+  theme: 'penthouse', path: '/penthouse/faq/', title: 'Elsie Penthouse FAQ | Event Space Questions Answered',
   desc: 'Answers about Elsie Penthouse: where it is, what rooms it has, how to book a private event, tickets, age limits, dress code and getting there.',
-  jsonld: faqLd(allPhFaq),
+  extraLd: [faqNode(allPhFaq)],
   body: `
 ${pageHead('Questions, answered', 'If yours is not here, ask the events team.')}
 <section class="sec"><div class="wrap faq-layout">
@@ -588,7 +627,7 @@ ${pageHead('Questions, answered', 'If yours is not here, ask the events team.')}
 });
 
 page({
-  theme: 'penthouse', path: '/penthouse/inquire/', title: 'Inquire | Elsie Penthouse',
+  theme: 'penthouse', path: '/penthouse/inquire/', title: 'Book an Event at Elsie Penthouse | Midtown Manhattan',
   desc: 'Send an event inquiry for Elsie Penthouse, the 24th-floor event space at 1412 Broadway in Midtown Manhattan.',
   body: `
 ${pageHead('Plan your event', 'Share the date, the headcount and what you have in mind. The events team will take it from there.')}
@@ -612,7 +651,9 @@ for (const p of pages) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, layout(p));
 }
-const urls = pages.map((p) => `  <url><loc>https://www.elsierooftop.com${p.path}</loc></url>`).join('\n');
+const today = new Date().toISOString().slice(0, 10);
+const urls = pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://www.elsierooftop.com/sitemap.xml\n');
+writeFileSync(join(OUT, 'robots.txt'), robotsTxt());
+writeFileSync(join(OUT, 'llms.txt'), llmsTxt(pages));
 console.log(`Built ${pages.length} pages into ${OUT}`);

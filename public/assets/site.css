@@ -401,3 +401,14 @@ html.a11y-font h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
 html.a11y-motion { scroll-behavior: auto; }
 html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { animation: none !important; transition: none !important; }
 html.a11y-motion .hero-copy h1 span { opacity: 1; transform: none; }
+
+/* At a glance facts and FAQ page */
+.glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 96px); margin: 0; border-top: 1px solid var(--line); }
+.glance > div { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 3fr); gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.glance dt { font: 400 1.35rem/1.1 var(--display); text-transform: uppercase; color: var(--mark); }
+.glance dd { margin: 0; }
+.glance .link { padding: 0; }
+@media (max-width: 860px) { .glance { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .glance > div { grid-template-columns: 1fr; } }
+details.qa summary .qa-q { font: 600 1.125rem/1.4 var(--text); text-transform: none; letter-spacing: 0; margin: 0; }
+html.a11y-font .qa-q { font-size: 1.125rem !important; }

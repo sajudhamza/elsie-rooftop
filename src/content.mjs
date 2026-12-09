@@ -204,13 +204,23 @@ export const press = [
 ];
 
 export const rooftopFaq = [
+  ['Where is Elsie Rooftop?', 'Elsie Rooftop is on the 25th floor of 1412 Broadway, between 39th and 40th Streets in Midtown Manhattan, New York, NY 10018. It is two blocks from Bryant Park and a short walk from Times Square.'],
+  ['What are Elsie Rooftop’s hours?', 'Tuesday to Thursday 5pm to 12am, Friday 5pm to 4am, Saturday 11am to 4am and Sunday 11am to 12am. Elsie Rooftop is closed on Mondays.'],
   ['Do I need a reservation?', 'Reservations are recommended, especially for golden hour and weekends, and you can book on OpenTable. Walk-ins are welcome at the bar when there is room. For parties of 8 or more, email events@elsierooftop.com.'],
   ['Is the rooftop open in winter or when it rains?', 'Yes. Elsie has an indoor lounge and enclosed, heated terraces, so we are open year-round.'],
+  ['What can you see from Elsie Rooftop?', 'The terraces look out over the Midtown skyline, including the Empire State Building, with sides facing Broadway and toward Times Square.'],
+  ['How much are drinks and food?', 'Signature cocktails are $23 and the non-alcoholic Free Spirit is $16. Wine by the glass runs $16 to $21, champagne by the glass $30 to $34, and shareable plates $12 to $28. Bottle service starts at $375.'],
+  ['When is brunch?', 'Saturdays and Sundays from 11am to 3pm. A bottomless option with mimosas, bellinis and sangrias runs 90 minutes at $45 per person.'],
   ['Is there a dress code?', 'Business or smart casual dress is suggested.'],
   ['Can I bring children?', 'Guests of all ages are welcome until 7pm, including weekend brunch. After 7pm Elsie Rooftop is 21 and over. Exceptions may be made for private events.'],
-  ['When is brunch?', 'Saturdays and Sundays from 11am to 3pm. A bottomless option with mimosas, bellinis and sangrias runs 90 minutes at $45 per person.'],
+  ['Is Elsie Rooftop close to Times Square and the Broadway theaters?', 'Yes. Elsie Rooftop is on Broadway at 39th Street, a few blocks south of Times Square and the Theater District, and opens at 5pm Tuesday to Friday for a drink before a show.'],
+  ['Does Elsie Rooftop have bottle service?', 'Yes. Bottles of vodka, tequila, gin, whiskey, cognac and champagne are on the menu, from $375.'],
+  ['Are there non-alcoholic drinks?', 'Yes. The Free Spirit is a non-alcoholic margarita made with Almave blue agave, and brunch has coffee, tea, espresso and juices.'],
+  ['What events happen at Elsie Rooftop?', 'Regular nights include Elsie Rewind on Sundays, Salsa on the Rooftop on select Fridays, Velvet & Vinyl on select Saturdays and weekend brunch, plus seasonal parties such as New Year’s Eve and Halloween. Dates and tickets are at tickets.elsierooftop.com.'],
+  ['Can I host a private event at Elsie Rooftop?', 'Yes. There are six event spaces on the roof and the Elsie Penthouse on the 24th floor, for anything from an intimate dinner to a full-scale wedding or corporate party. Email events@elsierooftop.com or call (929) 626-1126.'],
   ['How do I get there?', 'We are at 1412 Broadway between 39th and 40th Streets. Take the elevator to the 25th floor. Times Sq–42 St and 42 St–Bryant Pk stations are each a few minutes’ walk.'],
   ['Is Elsie accessible?', 'Yes. The rooftop is reached by elevator and has an accessible entrance and restroom. Service animals are welcome.'],
+  ['Who is Elsie Rooftop named after?', 'Elsie de Wolfe, also known as Lady Mendl, the American decorator often called the first professional interior designer. The rooftop opened in 2018.'],
   ['What is Wolfe’s Den?', 'Wolfe’s Den is our members club inside Elsie Rooftop. Ask the team or email info@elsierooftop.com for membership details.'],
 ];
 
@@ -251,3 +261,13 @@ export const promo = {
   label: "Get New Year's Eve tickets",
   until: '2027-01-01T04:00:00-05:00',
 };
+
+// Dated events, used for search-engine event listings. `until` drops an event once it has passed.
+export const events = [
+  { name: 'Elsie Rewind', where: 'rooftop', image: 'bar-night', free: true, url: 'https://www.eventbrite.com/e/elsie-rewind-tickets-2005721783848',
+    description: 'Every Sunday from 5pm, Elsie Rooftop plays the biggest hits of the ’80s, ’90s and early 2000s, with retro-inspired drink specials. Free with RSVP, 21 and over.',
+    start: '2026-12-06T17:00:00-05:00', schedule: { day: 'Sunday', startTime: '17:00:00' } },
+  { name: 'New Year’s Eve Rooftop Party at Elsie Rooftop', where: 'rooftop', image: 'disco-ball', url: 'https://www.newyears.com/e/elsie-rooftop-nyc?affiliate=elsie',
+    description: 'New Year’s Eve at Elsie Rooftop in Midtown Manhattan, with a live DJ, open bar and VIP tables. 21 and over.',
+    start: '2026-12-31T20:00:00-05:00', end: '2027-01-01T04:00:00-05:00', until: '2027-01-01T04:00:00-05:00' },
+];
