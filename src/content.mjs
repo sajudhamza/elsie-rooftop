@@ -49,24 +49,25 @@ export const whatsOn = [
 export const menus = {
   bites: {
     title: 'Bites',
+    intro: 'Served weekdays from 5pm to close, and Saturdays and Sundays from 3pm to close.',
     groups: [
       {
         name: 'To share',
         items: [
-          ['Classic Shrimp Cocktail', '28', 'chilled jumbo shrimp, house cocktail sauce, fresh lemon'],
           ['Guacamole Tradicional', '23', 'avocado, jalapeño, cilantro, lime, corn tortilla chips'],
-          ['Red Pepper Hummus', '18', 'sundried tomato, crudités, grilled pita'],
-          ['Hamachi Crudo', '25', 'yellowtail, charred blood orange, jalapeño, cilantro'],
+          ['Red Pepper Hummus', '20', 'sun-dried tomato, crudités, grilled pita'],
           ['Cheese Plate', '23', 'purple haze goat cheese, st. andré, great hill blue, robiola bosina, honeycomb, crostini'],
-          ['Burrata de Wolfe', '21', 'slow-roasted cherry tomatoes, aged balsamic, fresh basil, grilled crostini'],
-          ['Lobster Deviled Eggs', '22', 'poached lobster, lemon zest, smoked paprika, chives'],
-          ['Beef Sliders (3)', '22', 'cheddar cheese, secret sauce, caramelized onion, lettuce, tomato'],
-          ['Watermelon Greek Salad', '19', 'seedless watermelon, heirloom cherry tomatoes, cucumber, kalamata olives, feta, mint vinaigrette'],
+          ['Kale Winter Salad', '23', 'tuscan kale, pomegranate, candied pecans, shaved parmesan, maple cider vinaigrette'],
+          ['Bacon Deviled Eggs (4)', '20', 'crispy bacon, smoked paprika, chives, cracked black pepper'],
+          ['Hamachi Crudo', '25', 'yellowtail, charred blood orange, jalapeño, cilantro'],
+          ['Ahi Tuna Poke-Taco', '23', 'seaweed, jalapeño, aïoli, ponzu'],
+          ['Miso Glazed Shrimp', '24', 'charred jumbo shrimp, miso ginger glaze, scallion, toasted sesame, lime'],
+          ['Beef Empanadas (3)', '21', 'spiced ground beef, jalapeño cilantro aïoli, pickled red onion'],
           ['Margherita Flatbread', '23', 'fresh mozzarella, san marzano tomatoes, sweet basil (add pepperoni, 4)'],
-          ['Pulpo a la Plancha', '28', 'grilled spanish octopus, smoked paprika oil, peppers, olives, cherry tomatoes'],
-          ['Hawaiian Salmon Tartare', '24', 'soy-sesame dressing, mango, avocado, toasted sesame, scallion'],
           ['Thai Chicken Kabobs (6)', '22', 'peppadews, avocado green sauce, pickles'],
-          ['Ahi Tuna Poke-Taco', '23', 'seaweed, jalapeño, aioli, ponzu'],
+          ['Beef Sliders (3)', '22', 'cheddar cheese, secret sauce, caramelized onion, lettuce, tomato'],
+          ['Grilled Lamb Chops (3)', '28', 'harissa tzatziki, fresh mint, charred lemon, flaky sea salt'],
+          ['Steak au Poivre', '24', '5oz angus teres major, green peppercorn sauce, crispy shallots, chives, flaky sea salt'],
         ],
       },
       {
@@ -74,7 +75,6 @@ export const menus = {
         items: [
           ['Tiramisu', '15', 'espresso glazed ladyfingers, fresh mascarpone cream, dark chocolate drizzle'],
           ['Molten Chocolate Lava Cake', '14', 'fresh whipped cream, seasonal berries'],
-          ['Salted Caramel Mochi', '12', 'soft mochi filled with salted caramel ice cream, caramel drizzle, sea salt'],
         ],
       },
     ],
@@ -90,8 +90,8 @@ export const menus = {
           ['The Giant Cinnamon Roll', '35', 'baked to order, brown sugar cinnamon swirl, glazed tableside'],
           ['Croque Madame', '21', 'organic brown eggs, sourdough, ham, gruyère béchamel, chives'],
           ['Smoked Salmon Board', '23', 'tomato, cucumber, red onion, capers, cream cheese, mini bagels'],
-          ['Avocado Toast', '18', 'sourdough, pomegranate'],
-          ['Shakshuka', '18', 'two poached eggs, feta, tomato sauce, cumin, paprika, garlic, peppers, baguette'],
+          ['Avocado Toast', '20', 'sourdough, pomegranate'],
+          ['Shakshuka', '20', 'two poached eggs, feta, tomato sauce, cumin, paprika, garlic, peppers, baguette'],
           ['Huevos Rancheros', '21', 'black beans, tortilla, fried eggs, salsa, queso fresco, pico de gallo'],
           ['Beef Sliders (3)', '22', 'cheddar cheese, secret sauce, caramelized onion, lettuce, tomato'],
           ['Belgian Waffle', '21', 'berries, local maple syrup, whipped cream'],
@@ -111,19 +111,60 @@ export const menus = {
     title: 'Beverages',
     groups: [
       {
-        name: 'Signature cocktails',
+        // A Very Elsie Christmas: listed through January 10, then dropped automatically.
+        name: 'Holiday cocktails',
+        priceNote: 'November 27 to January 10',
+        until: '2027-01-11T04:00:00-05:00',
+        items: [
+          ['Winter Wonderland', '25', 'an icy blue spritz of Tanqueray gin, Blue Curaçao, St-Germain and Prosecco with a touch of sparkle'],
+          ['One Night with Santa', '25', 'Grey Goose vodka, passion fruit, cranberry and lemon, served in a Christmas ornament'],
+          ['Ho Ho Ho…ld Me Closer', '25', 'a creamy martini of Absolut Vanilla vodka, white chocolate, Baileys and peppermint'],
+        ],
+      },
+      {
+        name: 'Seasonal cocktails',
+        items: [
+          ['Velvet Temptation', '24', 'Patrón Silver tequila, Amaro Nonino, red wine, pomegranate, vanilla, citrus, splash of Sprite'],
+          ['Sip Me Slowly', '24', 'Grey Goose Pear vodka, apple cider, honey, lemon, cinnamon sugar rim'],
+          ['S’more Than Friends', '25', 'Grey Goose vodka, coffee liqueur, crème de cacao, espresso, torched marshmallow, graham cracker'],
+          ['Purple Affair', '24', 'Bombay Sapphire gin, Chambord, muddled blackberries, blueberry, lemon, agave, frothy egg white finish'],
+        ],
+      },
+      {
+        name: 'Elsie classics',
+        signature: true,
         items: [
           ['Elsie de Wolfe', '23', 'Ketel One Cucumber & Mint, lemon, rose water, Chandon sparkling rosé'],
-          ['Blooming Hour', '23', 'Grey Goose Orange vodka, ume liqueur, crème de violette, bergamot liqueur, tonic, sparkling wine, floral ice'],
           ['Smoked Old Fashioned', '23', 'Woodinville bourbon, earl grey tea infusion, demerara syrup, bitters'],
-          ['Kiss from a Rose', '23', 'Altamura vodka, lychee, grenadine, rose petal crown'],
-          ['The Garden Party', '23', 'Bombay Sapphire gin, muddled cucumber, basil, served crisp and cold'],
           ['Versailles', '23', "Angel's Envy bourbon, rosemary, Canton ginger liqueur, agave"],
           ['The Sunset', '23', 'Empress 1908 gin, house-made strawberry lemonade, soda'],
           ['Colony Club', '23', 'Ilegal mezcal, pineapple, jalapeño infused syrup, lime'],
           ['Dreamsicle Paloma', '23', 'Patrón Silver tequila, Cointreau, lime, ruby red grapefruit, cream soda'],
-          ['La Wolfe', '23', 'Código 1530 Blanco tequila, Aperol, fresh pineapple, frothy egg white finish, bitters'],
-          ['Free Spirit', '16', 'our non-alcoholic margarita made with Almave blue agave'],
+        ],
+      },
+      {
+        name: 'Classic cocktails',
+        items: [
+          ['Dirty Martini', '23', 'vodka or gin, dry vermouth, olive brine, blue cheese stuffed olives'],
+          ['French 75', '23', 'gin, fresh lemon, simple syrup, topped with champagne, lemon twist'],
+          ['Skinny Margarita', '23', 'blanco tequila, fresh lime, agave, tajín rim'],
+          ['Cosmopolitan', '23', 'citrus vodka, Cointreau, cranberry, fresh lime, orange twist'],
+          ['Old Fashioned', '23', 'bourbon, demerara, angostura bitters, orange peel, Luxardo cherry'],
+        ],
+      },
+      {
+        name: 'Mocktails',
+        items: [
+          ['Free Spirit', '18', 'our non-alcoholic margarita made with Almave blue agave'],
+          ['Crimson Bloom', '18', 'hibiscus, cranberry, lime, splash of grapefruit'],
+          ['Sweet Escape', '18', 'apple cider, sage-turmeric-pineapple honey syrup, lemon, splash of ginger ale, torched pineapple'],
+        ],
+      },
+      {
+        name: 'For the table',
+        items: [
+          ['Cocktail Pitcher', 'small 68 / large 130', 'choose from Colony Club, The Sunset, Dreamsicle Paloma or Versailles'],
+          ['Mega Spritz', '125', 'Aperol or Hugo'],
         ],
       },
       {
@@ -170,6 +211,10 @@ export const menus = {
           ['Mimosa Sangria', '19', 'Paul de Coste Blanc de Blancs Brut, Chambord, orange, pineapple'],
         ],
       },
+      {
+        name: 'Beer',
+        items: [['Amstel Light', '10'], ['Blue Moon', '10'], ['Corona', '10'], ['Heineken', '10'], ['Peroni', '10'], ['Voodoo Ranger IPA', '10'], ['Heineken 0.0', '8']],
+      },
     ],
   },
   bottles: {
@@ -180,8 +225,8 @@ export const menus = {
       { name: 'Gin', items: [["Hendrick's", '475'], ['Tanqueray No. Ten', '575']] },
       { name: 'Scotch and whiskey', items: [['Bulleit Bourbon', '475'], ['Bulleit Rye', '475'], ['Glenmorangie 10', '475'], ['Glenmorangie 18', '1,450'], ["Angel's Envy", '575'], ['Johnnie Walker Black', '575'], ['Johnnie Walker Blue', '1,150'], ['The Macallan Rare Cask', '1,450']] },
       { name: 'Cognac', items: [['Hennessy VS', '575'], ['Hennessy XO', '875'], ['Rémy Martin Louis XIII', '4,500']] },
-      { name: 'Champagne, 750 ml', items: [['Moët & Chandon Impérial', '375'], ['Veuve Clicquot Yellow Label', '495'], ['Perrier-Jouët Grand Brut', '500'], ['Moët & Chandon Rosé', '600'], ['Veuve Clicquot Rosé', '600'], ['Perrier-Jouët Belle Epoque', '800'], ['Dom Pérignon', '950'], ['Louis Roederer Cristal', '1,100'], ['Dom Pérignon Rosé', '1,150'], ['Armand de Brignac Ace of Spades', '1,200'], ['Krug Grande Cuvée', '1,250'], ['Perrier-Jouët Belle Epoque Rosé', '1,450'], ['Louis Roederer Cristal Rosé', '1,600'], ['Armand de Brignac Ace of Spades Rosé', '1,650'], ['Krug Rosé', '1,700']] },
-      { name: 'Champagne, 1.5 L', items: [['Moët & Chandon Impérial', '1,000'], ['Veuve Clicquot Yellow Label', '1,050'], ['Moët & Chandon Rosé', '1,100'], ['Perrier-Jouët Belle Epoque', '1,550'], ['Dom Pérignon', '1,750'], ['Perrier-Jouët Belle Epoque Rosé', '2,450'], ['Louis Roederer Cristal', '2,500'], ['Krug Grande Cuvée', '2,650'], ['Dom Pérignon Rosé', '3,200'], ['Louis Roederer Cristal Rosé', '3,500'], ['Krug Rosé', '3,650']] },
+      { name: 'Champagne, 750 ml', items: [['Moët & Chandon Impérial', '375'], ['Veuve Clicquot Yellow Label', '495'], ['Perrier-Jouët Grand Brut', '500'], ['Moët & Chandon Rosé', '600'], ['Veuve Clicquot Rosé', '600'], ['Perrier-Jouët Belle Époque', '800'], ['Dom Pérignon', '950'], ['Louis Roederer Cristal', '1,100'], ['Dom Pérignon Rosé', '1,150'], ['Armand de Brignac Ace of Spades', '1,200'], ['Krug Grande Cuvée', '1,250'], ['Perrier-Jouët Belle Époque Rosé', '1,450'], ['Louis Roederer Cristal Rosé', '1,600'], ['Armand de Brignac Ace of Spades Rosé', '1,650'], ['Krug Rosé', '1,700']] },
+      { name: 'Champagne, 1.5 L', items: [['Moët & Chandon Impérial', '1,000'], ['Veuve Clicquot Yellow Label', '1,050'], ['Moët & Chandon Rosé', '1,100'], ['Perrier-Jouët Belle Époque', '1,550'], ['Dom Pérignon', '1,750'], ['Perrier-Jouët Belle Époque Rosé', '2,450'], ['Louis Roederer Cristal', '2,500'], ['Krug Grande Cuvée', '2,650'], ['Dom Pérignon Rosé', '3,200'], ['Louis Roederer Cristal Rosé', '3,500'], ['Krug Rosé', '3,650']] },
     ],
   },
 };
@@ -209,13 +254,13 @@ export const rooftopFaq = [
   ['Do I need a reservation?', 'Reservations are recommended, especially for golden hour and weekends, and you can book on OpenTable. Walk-ins are welcome at the bar when there is room. For parties of 8 or more, email events@elsierooftop.com.'],
   ['Is the rooftop open in winter or when it rains?', 'Yes. Elsie has an indoor lounge and enclosed, heated terraces, so we are open year-round.'],
   ['What can you see from Elsie Rooftop?', 'The terraces look out over the Midtown skyline, including the Empire State Building, with sides facing Broadway and toward Times Square.'],
-  ['How much are drinks and food?', 'Signature cocktails are $23 and the non-alcoholic Free Spirit is $16. Wine by the glass runs $16 to $21, champagne by the glass $30 to $34, and shareable plates $12 to $28. Bottle service starts at $375.'],
+  ['How much are drinks and food?', 'Cocktails are $23 to $25 and mocktails are $18. Beer is $10, wine by the glass runs $16 to $21 and champagne by the glass $30 to $34. Shareable plates are $20 to $28 and desserts $14 to $15. Bottle service starts at $375.'],
   ['When is brunch?', 'Saturdays and Sundays from 11am to 3pm. A bottomless option with mimosas, bellinis and sangrias runs 90 minutes at $45 per person.'],
   ['Is there a dress code?', 'Business or smart casual dress is suggested.'],
   ['Can I bring children?', 'Guests of all ages are welcome until 7pm, including weekend brunch. After 7pm Elsie Rooftop is 21 and over. Exceptions may be made for private events.'],
   ['Is Elsie Rooftop close to Times Square and the Broadway theaters?', 'Yes. Elsie Rooftop is on Broadway at 39th Street, a few blocks south of Times Square and the Theater District, and opens at 5pm Tuesday to Friday for a drink before a show.'],
   ['Does Elsie Rooftop have bottle service?', 'Yes. Bottles of vodka, tequila, gin, whiskey, cognac and champagne are on the menu, from $375.'],
-  ['Are there non-alcoholic drinks?', 'Yes. The Free Spirit is a non-alcoholic margarita made with Almave blue agave, and brunch has coffee, tea, espresso and juices.'],
+  ['Are there non-alcoholic drinks?', 'Yes. There are three mocktails at $18: the Free Spirit, a non-alcoholic margarita made with Almave blue agave, the Crimson Bloom and the Sweet Escape. Heineken 0.0 is $8, and brunch has coffee, tea, espresso and juices.'],
   ['What events happen at Elsie Rooftop?', 'Regular nights include Elsie Rewind on Sundays, Salsa on the Rooftop on select Fridays, Velvet & Vinyl on select Saturdays and weekend brunch, plus seasonal parties such as New Year’s Eve and Halloween. Dates and tickets are at tickets.elsierooftop.com.'],
   ['Can I host a private event at Elsie Rooftop?', 'Yes. There are six event spaces on the roof and the Elsie Penthouse on the 24th floor, for anything from an intimate dinner to a full-scale wedding or corporate party. Email events@elsierooftop.com or call (929) 626-1126.'],
   ['How do I get there?', 'We are at 1412 Broadway between 39th and 40th Streets. Take the elevator to the 25th floor. Times Sq–42 St and 42 St–Bryant Pk stations are each a few minutes’ walk.'],

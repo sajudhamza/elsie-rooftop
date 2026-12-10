@@ -73,7 +73,7 @@ export const menuLd = () => ({
   '@type': 'Menu', '@id': `${SITE}/menus/#menu`, name: 'Elsie Rooftop menus', url: `${SITE}/menus/`, inLanguage: 'en',
   hasMenuSection: Object.entries(menus).map(([key, m]) => ({
     '@type': 'MenuSection', name: m.title, url: `${SITE}/menus/#${key}`, ...(m.intro ? { description: m.intro } : {}),
-    hasMenuSection: m.groups.map((g) => ({
+    hasMenuSection: m.groups.filter((g) => !g.until || Date.now() < Date.parse(g.until)).map((g) => ({
       '@type': 'MenuSection', name: g.name,
       hasMenuItem: g.items.map(([name, p, d]) => ({ '@type': 'MenuItem', name, ...(d ? { description: d } : {}), ...(price(p) ? { offers: price(p) } : {}) })),
     })),
@@ -122,7 +122,8 @@ export const robotsTxt = () => `# Elsie Rooftop welcomes search engines and AI a
 // llms.txt: a plain-language fact sheet for AI assistants (https://llmstxt.org).
 export const llmsTxt = (pages) => {
   const hoursLines = hours.map((d) => `- ${d.day}: ${d.open === null ? 'Closed' : `${fmtHour(d.open)} to ${fmtHour(d.close)}`}`).join('\n');
-  const cocktails = menus.beverages.groups[0].items.map(([n, p]) => `${n} ($${p})`).join(', ');
+  const live = (g) => !g.until || Date.now() < Date.parse(g.until);
+  const cocktails = menus.beverages.groups.filter((g) => live(g) && /cocktail|classics|mocktail/i.test(g.name)).map((g) => `${g.name}: ${g.items.map(([n, p]) => `${n} ($${p})`).join(', ')}`).join('. ');
   const bites = menus.bites.groups[0].items.map(([n, p]) => `${n} ($${p})`).join(', ');
   const brunch = menus.brunch.groups[0].items.map(([n, p]) => `${n} ($${p})`).join(', ');
   const qa = (items) => items.map(([q, a]) => `### ${q}\n${a}`).join('\n\n');
@@ -151,7 +152,7 @@ ${hoursLines}
 
 ## Food and drink
 
-- Signature cocktails: ${cocktails}
+- Cocktails. ${cocktails}
 - Shareable plates: ${bites}
 - Weekend brunch: ${menus.brunch.intro} Plates: ${brunch}
 - Bottle service is available. Full menus with prices: ${SITE}/menus/

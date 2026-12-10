@@ -87,6 +87,9 @@
     });
   })();
 
+  // Limited-time menu sections remove themselves once their end date has passed.
+  $$('[data-until]').forEach(function (el) { if (Date.now() >= Date.parse(el.getAttribute('data-until'))) el.remove(); });
+
   // Mobile nav
   var btn = $('.menu-btn'), nav = $('.nav');
   if (btn && nav) {

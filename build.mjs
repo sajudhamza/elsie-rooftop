@@ -9,7 +9,7 @@ import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouse
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '10'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '11'; // bump when site.css or site.js changes, so browsers fetch the new file
 const promoAttr = () => (promo && Date.now() < Date.parse(promo.until) ? ` data-promo="${JSON.stringify(promo).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -187,7 +187,7 @@ page({
     <div class="split wide-media top">
       <div>
         <ul class="rows">
-          ${menus.beverages.groups[0].items.slice(0, 4).map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p">${p}</span><span class="d">${esc(d)}</span></li>`).join('')}
+          ${menus.beverages.groups.find((g) => g.signature).items.slice(0, 4).map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p">${p}</span><span class="d">${esc(d)}</span></li>`).join('')}
         </ul>
         <div class="actions"><a class="btn" href="/menus/">View all menus</a></div>
       </div>
@@ -236,7 +236,7 @@ page({
       <div><dt>Hours</dt><dd>Tuesday to Thursday 5pm to 12am. Friday 5pm to 4am. Saturday 11am to 4am. Sunday 11am to 12am. Closed Mondays.</dd></div>
       <div><dt>The view</dt><dd>The Midtown skyline from wraparound terraces, including the Empire State Building.</dd></div>
       <div><dt>All seasons</dt><dd>An indoor lounge plus enclosed, heated terraces, so the roof is open in winter and in the rain.</dd></div>
-      <div><dt>Drinks and food</dt><dd>Signature cocktails at $23, shareable plates from $12 to $28, wine, champagne and bottle service.</dd></div>
+      <div><dt>Drinks and food</dt><dd>Cocktails from $23 to $25, mocktails at $18, shareable plates from $20 to $28, plus wine, beer, champagne and bottle service.</dd></div>
       <div><dt>Brunch</dt><dd>Saturdays and Sundays, 11am to 3pm, with a 90-minute bottomless option at $45 per person.</dd></div>
       <div><dt>Age and dress</dt><dd>All ages until 7pm, 21 and over after. Business or smart casual dress is suggested.</dd></div>
       <div><dt>Reservations</dt><dd>Book on <a class="link" href="${V.reserveUrl}" rel="noopener">OpenTable</a> or call <a class="link" href="${V.phoneMainHref}">${V.phoneMain}</a>. Parties of 8 or more: <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a>.</dd></div>
@@ -307,8 +307,9 @@ ${pageHead('About Elsie Rooftop', 'A villa on the roof, named for the woman who 
 <section class="cta"><div class="wrap"><h2>Come up for golden hour</h2><div class="actions" style="margin:0"><a class="btn" href="${V.reserveUrl}" rel="noopener">Reserve a table</a></div></div></section>`,
 });
 
-const menuGroup = (g) => `<div class="menu-group${g.items.length > 8 ? ' long' : ''}"><h3>${esc(g.name)}${g.priceNote ? `<small>${g.priceNote}</small>` : ''}</h3><ul class="rows">${g.items.map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p">${p}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>`;
-const menuPhotos = { brunch: [['cheers-table', 'A toast over a full table on the terrace'], ['toast-bites', 'Toasted bites to share'], ['table-spread', 'Plates and a cocktail on the terrace'], ['sliders-spread', 'Sliders with a cocktail']], bites: [['sliders-martini', 'Beef sliders'], ['deviled-eggs', 'Lobster deviled eggs'], ['kabobs', 'Thai chicken kabobs with avocado green sauce'], ['crudo-wine', 'Crudo with a glass of white wine']], beverages: [['basil-coupe', 'A pale green cocktail with a basil leaf'], ['menu-cocktail', 'A coupe beside the Elsie menu'], ['orchid-highball', 'A violet highball with an orchid'], ['martini-view', 'A martini with olives against the skyline']], bottles: [['back-bar', 'Bottles on the mirrored brass back bar'], ['wine-banquette', 'White wine on a banquette table'], ['menu-reserved', 'A reserved table with a cocktail and menu'], ['disco-ball', 'A gold mirror ball above the bar']] };
+const liveGroups = (m) => m.groups.filter((g) => !g.until || Date.now() < Date.parse(g.until));
+const menuGroup = (g) => `<div class="menu-group${g.items.length > 8 ? ' long' : ''}"${g.until ? ` data-until="${g.until}"` : ''}><h3>${esc(g.name)}${g.priceNote ? `<small>${g.priceNote}</small>` : ''}</h3><ul class="rows">${g.items.map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p">${p}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</li>`).join('')}</ul></div>`;
+const menuPhotos = { brunch: [['cheers-table', 'A toast over a full table on the terrace'], ['toast-bites', 'Toasted bites to share'], ['table-spread', 'Plates and a cocktail on the terrace'], ['sliders-spread', 'Sliders with a cocktail']], bites: [['sliders-martini', 'Beef sliders'], ['deviled-eggs', 'Deviled eggs'], ['kabobs', 'Thai chicken kabobs with avocado green sauce'], ['crudo-wine', 'Crudo with a glass of white wine']], beverages: [['basil-coupe', 'A pale green cocktail with a basil leaf'], ['menu-cocktail', 'A coupe beside the Elsie menu'], ['orchid-highball', 'A violet highball with an orchid'], ['martini-view', 'A martini with olives against the skyline']], bottles: [['back-bar', 'Bottles on the mirrored brass back bar'], ['wine-banquette', 'White wine on a banquette table'], ['menu-reserved', 'A reserved table with a cocktail and menu'], ['disco-ball', 'A gold mirror ball above the bar']] };
 
 page({
   path: '/menus/', title: 'Menus: Cocktails, Bites, Brunch and Bottle Service | Elsie Rooftop NYC', extraLd: [menuLd()],
@@ -316,7 +317,7 @@ page({
   body: `
 ${pageHead('Menus', 'Shareable plates, weekend brunch, signature cocktails and bottles for the table. Prices are in US dollars.')}
 <nav class="tabs" aria-label="Menu sections"><div class="wrap">${Object.entries(menus).map(([k, m]) => `<a href="#${k}">${m.title}</a>`).join('')}</div></nav>
-${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><div class="wrap"><h2>${m.title}</h2>${m.intro ? `<p class="lede menu-intro">${esc(m.intro)}</p>` : ''}<div class="menu-photos">${menuPhotos[k].map(([n, a]) => frame(n, a, 'r-11', '(max-width: 700px) 50vw, 25vw')).join('')}</div><div class="menu-cols">${m.groups.map(menuGroup).join('')}</div>${m.footnote ? `<p class="fine">${m.footnote}</p>` : ''}</div></section>`).join('')}
+${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><div class="wrap"><h2>${m.title}</h2>${m.intro ? `<p class="lede menu-intro">${esc(m.intro)}</p>` : ''}<div class="menu-photos">${menuPhotos[k].map(([n, a]) => frame(n, a, 'r-11', '(max-width: 700px) 50vw, 25vw')).join('')}</div><div class="menu-cols">${liveGroups(m).map(menuGroup).join('')}</div>${m.footnote ? `<p class="fine">${m.footnote}</p>` : ''}</div></section>`).join('')}
 <section class="cta"><div class="wrap"><h2>Hungry yet?</h2><div class="actions" style="margin:0"><a class="btn" href="${V.reserveUrl}" rel="noopener">Reserve a table</a></div></div></section>`,
 });
 
@@ -380,14 +381,14 @@ ${pageHead('Host the unforgettable', 'Six spaces on the roof and a full event fl
 const galleryRooftop = [
   ['bar-chandelier', 'The main bar under the brass chandelier', 'venue'], ['martini-skyline', 'A martini against the skyline', 'drinks'], ['greenhouse-terrace', 'The glass-roofed terrace', 'venue'], ['sliders-martini', 'Sliders and a martini', 'food'],
   ['lantern', 'A lantern among the ferns', 'venue'], ['ballroom-drapes', 'The draped ballroom', 'venue'], ['basil-coupe', 'A basil cocktail in a coupe', 'drinks'], ['terrace-doors', 'Doors open onto the covered terrace', 'venue'],
-  ['deviled-eggs', 'Lobster deviled eggs', 'food'], ['garden-banquettes', 'Banquettes under hanging ferns', 'venue'], ['orchid-highball', 'A violet highball with an orchid', 'drinks'], ['friends-terrace', 'Friends on the terrace', 'people'],
+  ['deviled-eggs', 'Deviled eggs', 'food'], ['garden-banquettes', 'Banquettes under hanging ferns', 'venue'], ['orchid-highball', 'A violet highball with an orchid', 'drinks'], ['friends-terrace', 'Friends on the terrace', 'people'],
   ['terrace-palms', 'Palms framing the Midtown view', 'venue'], ['kabobs', 'Thai chicken kabobs', 'food'], ['bar-night', 'The bar at night', 'venue'], ['menu-cocktail', 'A coupe beside the Elsie menu', 'drinks'],
   ['party-bar', 'A party at the main bar', 'people'], ['crudo-wine', 'Crudo and white wine', 'food'], ['palm-lounge', 'Lounge seating under the glass roof', 'venue'], ['back-bar', 'The mirrored back bar', 'venue'],
   ['disco-ball', 'A gold mirror ball', 'venue'], ['flatbread', 'Margherita flatbread', 'food'], ['glass-roof-lounge', 'The lounge under the glass roof', 'venue'], ['menu-reserved', 'A reserved table', 'drinks'],
   ['ballroom-lounge', 'Low seating in the ballroom', 'venue'], ['hummus', 'Red pepper hummus with pita', 'food'], ['courtyard', 'A hedge-lined terrace corner', 'venue'], ['wine-banquette', 'Wine on a banquette table', 'drinks'],
   ['banquette-row', 'A row of banquettes along the windows', 'venue'], ['chandelier-detail', 'The chandelier from below', 'venue'],
-  ['guest-cocktail', 'A guest with a green cocktail', 'people'], ['pink-coupe', 'A pink cocktail with a cucumber ribbon', 'drinks'], ['octopus', 'Pulpo a la plancha', 'food'], ['cheers-table', 'A toast over a full table', 'people'],
-  ['citrus-sour', 'A sour with a dried citrus wheel', 'drinks'], ['watermelon-salad', 'Watermelon Greek salad', 'food'], ['bartender-pour', 'A bartender pouring at the marble bar', 'people'], ['old-fashioned', 'An old fashioned in sunlight', 'drinks'],
+  ['guest-cocktail', 'A guest with a green cocktail', 'people'], ['pink-coupe', 'A pink cocktail with a cucumber ribbon', 'drinks'], ['octopus', 'Grilled octopus', 'food'], ['cheers-table', 'A toast over a full table', 'people'],
+  ['citrus-sour', 'A sour with a dried citrus wheel', 'drinks'], ['watermelon-salad', 'Watermelon and feta salad', 'food'], ['bartender-pour', 'A bartender pouring at the marble bar', 'people'], ['old-fashioned', 'An old fashioned in sunlight', 'drinks'],
   ['tuna-plate', 'Seared tuna with jalapeño', 'food'], ['rose-coupe', 'A coupe with a petal garnish', 'drinks'], ['table-spread', 'Plates and a cocktail on the terrace', 'food'], ['martini-menu', 'A martini beside the Elsie menu', 'drinks'],
   ['sliders-spread', 'Sliders, hummus and a cocktail', 'food'], ['red-highball', 'A red highball', 'drinks'], ['crudo-plate', 'A plated crudo', 'food'], ['berry-coupe', 'A berry cocktail at the table', 'drinks'], ['toast-bites', 'Toasted bites to share', 'food'],
 ];
