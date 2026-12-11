@@ -167,7 +167,7 @@ page({
   </div>
   <div class="hero-media">${img('bar-chandelier', 'The main bar at Elsie Rooftop under its brass helix chandelier and glass roof', '(max-width: 860px) 100vw, 55vw', true)}<span class="floor-mark" aria-hidden="true"><small>Floor</small>25</span></div>
 </section>
-<div class="status" data-hours="${hoursJson}"><div class="wrap"><span data-status><strong>Tuesday to Sunday.</strong> Closed Mondays.</span><span>${V.street}, ${V.city}</span><a class="link" href="/hours-location/">Hours and directions</a></div></div>
+<div class="status" data-hours="${hoursJson}"><div class="wrap"><span data-status><strong>Open seven days a week.</strong></span><span>${V.street}, ${V.city}</span><a class="link" href="/hours-location/">Hours and directions</a></div></div>
 
 <section class="sec">
   <div class="wrap split">
@@ -233,7 +233,7 @@ page({
     <dl class="glance">
       <div><dt>What it is</dt><dd>A year-round rooftop bar, cocktail lounge and event space named for the decorator Elsie de Wolfe.</dd></div>
       <div><dt>Where</dt><dd>${V.street}, ${V.city}, between 39th and 40th Streets in Midtown Manhattan. Two blocks from Bryant Park and a short walk from Times Square.</dd></div>
-      <div><dt>Hours</dt><dd>Tuesday to Thursday 5pm to 12am. Friday 5pm to 4am. Saturday 11am to 4am. Sunday 11am to 12am. Closed Mondays.</dd></div>
+      <div><dt>Hours</dt><dd>Open seven days a week. Monday to Thursday 5pm to 12am. Friday 5pm to 4am. Saturday 11am to 4am. Sunday 11am to 12am.</dd></div>
       <div><dt>The view</dt><dd>The Midtown skyline from wraparound terraces, including the Empire State Building.</dd></div>
       <div><dt>All seasons</dt><dd>An indoor lounge plus enclosed, heated terraces, so the roof is open in winter and in the rain.</dd></div>
       <div><dt>Drinks and food</dt><dd>Cocktails from $23 to $25, mocktails at $18, shareable plates from $20 to $28, plus wine, beer, champagne and bottle service.</dd></div>
@@ -429,7 +429,7 @@ ${pageHead('Press', 'What has been written about Elsie since the doors opened in
 
 page({
   path: '/hours-location/', title: 'Hours, Location and Directions | Elsie Rooftop, 1412 Broadway NYC',
-  desc: 'Elsie Rooftop is at 1412 Broadway, 25th floor, New York, NY 10018. Open Tuesday to Sunday. Hours, directions, contact details and common questions.',
+  desc: 'Elsie Rooftop is at 1412 Broadway, 25th floor, New York, NY 10018. Open seven days a week. Hours, directions, contact details and common questions.',
   body: `
 ${pageHead('Hours and location', `${V.street}, ${V.city}`)}
 <section class="sec" data-hours="${hoursJson}">

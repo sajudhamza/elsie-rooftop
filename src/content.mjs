@@ -20,7 +20,7 @@ export const venue = {
 
 // 0 = Sunday. Times are 24h; a close time past midnight is written as 24+.
 export const hours = [
-  { day: 'Monday', open: null },
+  { day: 'Monday', open: 17, close: 24 },
   { day: 'Tuesday', open: 17, close: 24 },
   { day: 'Wednesday', open: 17, close: 24 },
   { day: 'Thursday', open: 17, close: 24 },
@@ -49,7 +49,7 @@ export const whatsOn = [
 export const menus = {
   bites: {
     title: 'Bites',
-    intro: 'Served weekdays from 5pm to close, and Saturdays and Sundays from 3pm to close.',
+    intro: 'Served Monday to Friday from 5pm to close, and Saturdays and Sundays from 3pm to close.',
     groups: [
       {
         name: 'To share',
@@ -250,7 +250,7 @@ export const press = [
 
 export const rooftopFaq = [
   ['Where is Elsie Rooftop?', 'Elsie Rooftop is on the 25th floor of 1412 Broadway, between 39th and 40th Streets in Midtown Manhattan, New York, NY 10018. It is two blocks from Bryant Park and a short walk from Times Square.'],
-  ['What are Elsie Rooftop’s hours?', 'Tuesday to Thursday 5pm to 12am, Friday 5pm to 4am, Saturday 11am to 4am and Sunday 11am to 12am. Elsie Rooftop is closed on Mondays.'],
+  ['What are Elsie Rooftop’s hours?', 'Elsie Rooftop is open seven days a week: Monday to Thursday 5pm to 12am, Friday 5pm to 4am, Saturday 11am to 4am and Sunday 11am to 12am.'],
   ['Do I need a reservation?', 'Reservations are recommended, especially for golden hour and weekends, and you can book on OpenTable. Walk-ins are welcome at the bar when there is room. For parties of 8 or more, email events@elsierooftop.com.'],
   ['Is the rooftop open in winter or when it rains?', 'Yes. Elsie has an indoor lounge and enclosed, heated terraces, so we are open year-round.'],
   ['What can you see from Elsie Rooftop?', 'The terraces look out over the Midtown skyline, including the Empire State Building, with sides facing Broadway and toward Times Square.'],
@@ -258,7 +258,7 @@ export const rooftopFaq = [
   ['When is brunch?', 'Saturdays and Sundays from 11am to 3pm. A bottomless option with mimosas, bellinis and sangrias runs 90 minutes at $45 per person.'],
   ['Is there a dress code?', 'Business or smart casual dress is suggested.'],
   ['Can I bring children?', 'Guests of all ages are welcome until 7pm, including weekend brunch. After 7pm Elsie Rooftop is 21 and over. Exceptions may be made for private events.'],
-  ['Is Elsie Rooftop close to Times Square and the Broadway theaters?', 'Yes. Elsie Rooftop is on Broadway at 39th Street, a few blocks south of Times Square and the Theater District, and opens at 5pm Tuesday to Friday for a drink before a show.'],
+  ['Is Elsie Rooftop close to Times Square and the Broadway theaters?', 'Yes. Elsie Rooftop is on Broadway at 39th Street, a few blocks south of Times Square and the Theater District, and opens at 5pm Monday to Friday for a drink before a show.'],
   ['Does Elsie Rooftop have bottle service?', 'Yes. Bottles of vodka, tequila, gin, whiskey, cognac and champagne are on the menu, from $375.'],
   ['Are there non-alcoholic drinks?', 'Yes. There are three mocktails at $18: the Free Spirit, a non-alcoholic margarita made with Almave blue agave, the Crimson Bloom and the Sweet Escape. Heineken 0.0 is $8, and brunch has coffee, tea, espresso and juices.'],
   ['What events happen at Elsie Rooftop?', 'Regular nights include Elsie Rewind on Sundays, Salsa on the Rooftop on select Fridays, Velvet & Vinyl on select Saturdays and weekend brunch, plus seasonal parties such as New Year’s Eve and Halloween. Dates and tickets are at tickets.elsierooftop.com.'],
