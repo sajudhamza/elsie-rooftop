@@ -4,13 +4,17 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, graphFor, menuLd, eventsLd, faqLd as faqNode, robotsTxt, llmsTxt } from './src/seo.mjs';
-import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, rooftopFaq, penthouseFaq, promo } from './src/content.mjs';
+import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, rooftopFaq, penthouseFaq, promo, penthousePromo } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '12'; // bump when site.css or site.js changes, so browsers fetch the new file
-const promoAttr = () => (promo && Date.now() < Date.parse(promo.until) ? ` data-promo="${JSON.stringify(promo).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '');
+const VER = '13'; // bump when site.css or site.js changes, so browsers fetch the new file
+// Each floor has its own pop-up: Penthouse pages show the Penthouse one, the rest show the Rooftop one
+const promoAttr = (theme) => {
+  const p = theme === 'penthouse' ? penthousePromo : promo;
+  return p && Date.now() < Date.parse(p.until) ? ` data-promo="${esc(JSON.stringify(p))}"` : '';
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const img = (name, alt, sizes = '(max-width: 860px) 100vw, 50vw', eager = false) => {
@@ -64,7 +68,7 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, extraLd = [] }) =>
 <link rel="stylesheet" href="/assets/site.css?v=${VER}">
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="t-${theme}"${promoAttr()}>
+<body class="t-${theme}"${promoAttr(theme)}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
@@ -150,7 +154,7 @@ const inquiryForm = (subject, withSpace) => `<form class="inquiry" data-to="${V.
 
 // Dated nights carry data-until, so the page drops them by itself once they have passed
 const liveNights = () => penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until));
-const nightRows = () => liveNights().map((e) => `<li${e.until ? ` data-until="${e.until}"` : ''}><span class="n">${esc(e.name)}</span><span class="p muted">${esc(e.when)}</span><span class="d">${esc(e.note)}${e.url ? ` <a class="link" href="${esc(e.url)}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
+const nightRows = () => liveNights().map((e) => `<li${e.until ? ` data-until="${e.until}"` : ''}><span class="n">${esc(e.name)}</span><span class="p muted">${esc(e.when)}</span><span class="d">${esc(e.note)}${e.url ? ` <a class="link" href="${esc(e.url)}" rel="noopener">${e.cta || 'Details'}</a>` : ''}${e.phone ? ` <a class="link" href="${e.phoneHref}">Call ${e.phone}</a>` : ''}</span></li>`).join('');
 const nightFeatures = () => liveNights().filter((e) => e.feature).map((e) => `
 <section class="sec sec-alt"${e.until ? ` data-until="${e.until}"` : ''}>
   <div class="wrap split top">
@@ -160,6 +164,7 @@ const nightFeatures = () => liveNights().filter((e) => e.feature).map((e) => `
       <p class="lede">${esc(e.feature.lede)}</p>
       <ul class="rows" style="margin-top:28px">${e.feature.details.map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p muted">${esc(p)}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</li>`).join('')}</ul>
       <div class="actions"><a class="btn" href="${esc(e.url)}" rel="noopener">${e.cta || 'Get tickets'}</a></div>
+      ${e.phone ? `<p style="margin-top:18px">Questions about this night? Call <a class="link" href="${e.phoneHref}">${e.phone}</a>.</p>` : ''}
       ${e.feature.fine ? `<p class="fine" style="margin-top:18px">${esc(e.feature.fine)}</p>` : ''}
     </div>
   </div>

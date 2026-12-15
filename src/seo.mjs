@@ -165,7 +165,7 @@ ${whatsOn.map((e) => `- ${e.name}: ${e.when}. ${e.note}`).join('\n')}
 
 ## Ticketed nights at Elsie Penthouse
 
-${penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until)).map((e) => `- ${e.name}: ${e.when}. ${e.note}${e.url ? ` Tickets: ${e.url}` : ''}`).join('\n')}
+${penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until)).map((e) => `- ${e.name}: ${e.when}. ${e.note}${e.url ? ` Tickets: ${e.url}` : ''}${e.phone ? ` Questions about this night: ${e.phone}` : ''}`).join('\n')}
 
 ## Private events
 

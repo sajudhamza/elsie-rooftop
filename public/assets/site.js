@@ -12,7 +12,7 @@
     });
   }
 
-  // Site-wide pop-up (set in src/content.mjs). Stops by itself once its end time has passed.
+  // Pop-up, one for the Rooftop pages and one for the Penthouse pages (set in src/content.mjs). Stops by itself once its end time has passed.
   var promoRaw = document.body.getAttribute('data-promo');
   if (promoRaw && typeof HTMLDialogElement !== 'undefined') {
     try {
@@ -22,8 +22,9 @@
         var pd = document.createElement('dialog');
         pd.className = 'promo';
         pd.setAttribute('aria-label', promo.label);
-        pd.innerHTML = '<button type="button" class="promo-close" aria-label="Close">\u00d7</button><a target="_blank" rel="noopener"><img width="900" height="1350"></a>';
+        pd.innerHTML = '<button type="button" class="promo-close" aria-label="Close">\u00d7</button><a target="_blank" rel="noopener"><img></a>';
         $('a', pd).href = promo.url;
+        $('img', pd).width = promo.width || 900; $('img', pd).height = promo.height || 1350;
         $('img', pd).src = promo.image; $('img', pd).alt = promo.alt;
         document.body.appendChild(pd);
         pd.addEventListener('close', function () { try { localStorage.setItem(key, String(Date.now())); } catch (e) { /* storage blocked */ } });

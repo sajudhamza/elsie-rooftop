@@ -299,10 +299,12 @@ export const penthouseFaq = [
 // Ticketed nights at the Penthouse, listed on /penthouse/events/.
 // A night with `feature` gets its own block with the flyer at the top of that page.
 // `until` (New York time) takes a dated night off the page once it has passed.
+// `phone` is a number for that one night only; everything else stays on the venue's usual numbers.
 export const penthouseNights = [
   { name: 'New Year’s Eve 2027', when: 'Thursday, December 31, 8pm to 4am', url: 'https://www.eventbrite.com/e/new-years-eve-w-live-ball-drop-view-5-hour-open-bar-elsie-penthouse-nyc-tickets-1979618219384?aff=elsie', cta: 'Get tickets',
     note: 'A live view of the ball drop, a five-hour premium open bar, passed hors d’oeuvres and a live guest DJ. Its own ticket, separate from the Rooftop upstairs.',
     until: '2027-01-01T04:00:00-05:00',
+    phone: '(917) 282-7212', phoneHref: 'tel:+19172827212',
     feature: {
       image: 'nye-penthouse-flyer',
       alt: 'Elsie Penthouse NYE 2027 flyer: two hands holding a gold mirror ball. December 31st, Thursday, 8pm. Five-hour premium open bar, two hours of passed hors d’oeuvres, live guest DJ. Elsie Penthouse, 1412 Broadway, New York, NY 10018. 21 and over.',
@@ -321,7 +323,7 @@ export const penthouseNights = [
   { name: 'Seasonal parties', when: 'Through the year', note: 'Halloween, Fashion Week and summer holiday parties.' },
 ];
 
-// Site-wide pop-up. It shows on every page until `until` (New York time), then stops by itself.
+// Pop-up on the Rooftop pages. It shows until `until` (New York time), then stops by itself.
 // After a visitor closes it, it stays away for a day. Set to null to turn it off.
 export const promo = {
   id: 'nye-2026',
@@ -329,6 +331,17 @@ export const promo = {
   alt: "New Year's Eve rooftop party at Elsie Rooftop, presented by NewYears.com: live DJ, open bar, 21 and over, VIP tables. For more information visit newyears.com or call 212-NEW-YEAR (212-639-9327).",
   url: 'https://www.newyears.com/e/elsie-rooftop-nyc?affiliate=elsie',
   label: "Get New Year's Eve tickets",
+  until: '2027-01-01T04:00:00-05:00',
+};
+
+// Pop-up on the Penthouse pages (everything under /penthouse/). Same rules as the one above.
+// `width` and `height` are the flyer image's size in pixels.
+export const penthousePromo = {
+  id: 'nye-2027-penthouse',
+  image: '/assets/img/nye-penthouse-flyer-900.webp', width: 720, height: 900,
+  alt: penthouseNights[0].feature.alt,
+  url: penthouseNights[0].url,
+  label: "Get New Year's Eve tickets for Elsie Penthouse",
   until: '2027-01-01T04:00:00-05:00',
 };
 
