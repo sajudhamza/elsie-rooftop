@@ -4,12 +4,12 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, graphFor, menuLd, eventsLd, faqLd as faqNode, robotsTxt, llmsTxt } from './src/seo.mjs';
-import { venue as V, hours, spaces, whatsOn, menus, press, rooftopFaq, penthouseFaq, promo } from './src/content.mjs';
+import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, rooftopFaq, penthouseFaq, promo } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '11'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '12'; // bump when site.css or site.js changes, so browsers fetch the new file
 const promoAttr = () => (promo && Date.now() < Date.parse(promo.until) ? ` data-promo="${JSON.stringify(promo).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -147,6 +147,23 @@ const inquiryForm = (subject, withSpace) => `<form class="inquiry" data-to="${V.
   <p class="hint full">This opens your email app with the details filled in, addressed to ${V.emailEvents}. Replies come through Tripleseat, our event platform. If you have not heard from us within 12 business hours, check your spam folder.</p>
   <p class="hint full sent" hidden role="status">Your email app should now be open. If nothing happened, write to ${V.emailEvents} or call ${V.phoneHost}.</p>
 </form>`;
+
+// Dated nights carry data-until, so the page drops them by itself once they have passed
+const liveNights = () => penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until));
+const nightRows = () => liveNights().map((e) => `<li${e.until ? ` data-until="${e.until}"` : ''}><span class="n">${esc(e.name)}</span><span class="p muted">${esc(e.when)}</span><span class="d">${esc(e.note)}${e.url ? ` <a class="link" href="${esc(e.url)}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
+const nightFeatures = () => liveNights().filter((e) => e.feature).map((e) => `
+<section class="sec sec-alt"${e.until ? ` data-until="${e.until}"` : ''}>
+  <div class="wrap split top">
+    <a class="frame r-45 poster" href="${esc(e.url)}" rel="noopener">${img(e.feature.image, e.feature.alt)}</a>
+    <div>
+      <h2>${esc(e.feature.title)}</h2>
+      <p class="lede">${esc(e.feature.lede)}</p>
+      <ul class="rows" style="margin-top:28px">${e.feature.details.map(([n, p, d]) => `<li><span class="n">${esc(n)}</span><span class="p muted">${esc(p)}</span>${d ? `<span class="d">${esc(d)}</span>` : ''}</li>`).join('')}</ul>
+      <div class="actions"><a class="btn" href="${esc(e.url)}" rel="noopener">${e.cta || 'Get tickets'}</a></div>
+      ${e.feature.fine ? `<p class="fine" style="margin-top:18px">${esc(e.feature.fine)}</p>` : ''}
+    </div>
+  </div>
+</section>`).join('');
 
 const whatsOnRows = () => whatsOn.map((e) => `<li><span class="n">${e.name}</span><span class="p muted">${e.when}</span><span class="d">${e.note}${e.url ? ` <a class="link" href="${e.url}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
 
@@ -322,7 +339,7 @@ ${Object.entries(menus).map(([k, m]) => `<section class="menu-sec" id="${k}"><di
 });
 
 page({
-  path: '/whats-on/', title: "What's On: Rooftop Events and Parties in Midtown NYC | Elsie Rooftop", extraLd: eventsLd(),
+  path: '/whats-on/', title: "What's On: Rooftop Events and Parties in Midtown NYC | Elsie Rooftop", extraLd: eventsLd('rooftop'),
   desc: 'Elsie Rewind on Sundays, Salsa on the Rooftop, Velvet & Vinyl, weekend brunch and seasonal parties at Elsie Rooftop and Elsie Penthouse.',
   body: `
 ${pageHead("What's on", 'From Salsa on the Rooftop to Velvet & Vinyl, our calendar is filled with nights worth dressing up for.', 'friends-terrace', 'Two friends laughing over spritzes on the terrace')}
@@ -562,10 +579,10 @@ page({
 });
 
 page({
-  theme: 'penthouse', path: '/penthouse/events/', title: 'Weddings, Galas and Corporate Events | Elsie Penthouse NYC',
+  theme: 'penthouse', path: '/penthouse/events/', title: 'Weddings, Galas and Corporate Events | Elsie Penthouse NYC', extraLd: eventsLd('penthouse'),
   desc: 'Weddings, galas, corporate events and ticketed nights at Elsie Penthouse, the 24th-floor event space below Elsie Rooftop.',
   body: `
-${pageHead('Events at the Penthouse', 'Private events most nights, and a few signature parties of our own.', 'ph-party', 'Guests dancing at a party in the Penthouse')}
+${pageHead('Events at the Penthouse', 'Private events most nights, and a few signature parties of our own.', 'ph-party', 'Guests dancing at a party in the Penthouse')}${nightFeatures()}
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2>Private events</h2><p>Our events team plans each one with you: the room, the layout, the menu and the bar.</p></div>
@@ -585,11 +602,7 @@ ${pageHead('Events at the Penthouse', 'Private events most nights, and a few sig
       <p class="lede">Some nights the Penthouse is ours. Tickets go on sale on the Elsie ticketing page and signature events sell out.</p>
       <div class="actions"><a class="btn" href="${V.ticketsUrl}" rel="noopener">See dates and tickets</a></div>
     </div>
-    <ul class="rows">
-      <li><span class="n">New Year's Eve</span><span class="p muted">December 31</span><span class="d">A late party with its own ticket, separate from the Rooftop upstairs.</span></li>
-      <li><span class="n">Velvet & Vinyl</span><span class="p muted">Select nights</span><span class="d">A dressed-up listening night, played from records.</span></li>
-      <li><span class="n">Seasonal parties</span><span class="p muted">Through the year</span><span class="d">Halloween, Fashion Week and summer holiday parties.</span></li>
-    </ul>
+    <ul class="rows">${nightRows()}</ul>
   </div>
 </section>`,
 });

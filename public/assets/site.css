@@ -181,6 +181,8 @@ h3 { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1; letter-spacing: .01e
 .r-32 { aspect-ratio: 3 / 2; }
 .r-11 { aspect-ratio: 1; }
 .r-34 { aspect-ratio: 3 / 4; }
+/* An event flyer that links to its tickets */
+.poster { display: block; max-width: 520px; }
 .pair { display: grid; grid-template-columns: 5fr 4fr; gap: 16px; align-items: end; }
 .pair .frame:last-child { margin-bottom: 14%; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

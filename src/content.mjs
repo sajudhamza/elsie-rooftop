@@ -296,6 +296,31 @@ export const penthouseFaq = [
   ] },
 ];
 
+// Ticketed nights at the Penthouse, listed on /penthouse/events/.
+// A night with `feature` gets its own block with the flyer at the top of that page.
+// `until` (New York time) takes a dated night off the page once it has passed.
+export const penthouseNights = [
+  { name: 'New Year’s Eve 2027', when: 'Thursday, December 31, 8pm to 4am', url: 'https://www.eventbrite.com/e/new-years-eve-w-live-ball-drop-view-5-hour-open-bar-elsie-penthouse-nyc-tickets-1979618219384?aff=elsie', cta: 'Get tickets',
+    note: 'A live view of the ball drop, a five-hour premium open bar, passed hors d’oeuvres and a live guest DJ. Its own ticket, separate from the Rooftop upstairs.',
+    until: '2027-01-01T04:00:00-05:00',
+    feature: {
+      image: 'nye-penthouse-flyer',
+      alt: 'Elsie Penthouse NYE 2027 flyer: two hands holding a gold mirror ball. December 31st, Thursday, 8pm. Five-hour premium open bar, two hours of passed hors d’oeuvres, live guest DJ. Elsie Penthouse, 1412 Broadway, New York, NY 10018. 21 and over.',
+      title: 'New Year’s Eve 2027 at Elsie Penthouse',
+      lede: 'Count down to 2027 on the 24th floor, a short walk from Times Square, with a live view of the ball drop at midnight.',
+      details: [
+        ['When', 'Thursday, December 31', 'Doors at 8pm. The party runs until 4am.'],
+        ['Open bar', '5 hours', 'A premium open bar.'],
+        ['Food', '2 hours', 'Passed hors d’oeuvres.'],
+        ['Music', 'Live guest DJ', ''],
+        ['Entry', '21 and over', 'Bring a valid government-issued photo ID. This ticket is for the Penthouse; the Rooftop party upstairs is sold separately.'],
+      ],
+      fine: 'Presented by Vibe Hospitality Group. Tickets are sold on Eventbrite.',
+    } },
+  { name: 'Velvet & Vinyl', when: 'Select nights', note: 'A dressed-up listening night, played from records.' },
+  { name: 'Seasonal parties', when: 'Through the year', note: 'Halloween, Fashion Week and summer holiday parties.' },
+];
+
 // Site-wide pop-up. It shows on every page until `until` (New York time), then stops by itself.
 // After a visitor closes it, it stays away for a day. Set to null to turn it off.
 export const promo = {
@@ -314,5 +339,8 @@ export const events = [
     start: '2026-12-06T17:00:00-05:00', schedule: { day: 'Sunday', startTime: '17:00:00' } },
   { name: 'New Year’s Eve Rooftop Party at Elsie Rooftop', where: 'rooftop', image: 'disco-ball', url: 'https://www.newyears.com/e/elsie-rooftop-nyc?affiliate=elsie',
     description: 'New Year’s Eve at Elsie Rooftop in Midtown Manhattan, with a live DJ, open bar and VIP tables. 21 and over.',
+    start: '2026-12-31T20:00:00-05:00', end: '2027-01-01T04:00:00-05:00', until: '2027-01-01T04:00:00-05:00' },
+  { name: 'New Year’s Eve 2027 at Elsie Penthouse', where: 'penthouse', image: 'nye-penthouse-flyer', organizer: 'Vibe Hospitality Group', url: 'https://www.eventbrite.com/e/new-years-eve-w-live-ball-drop-view-5-hour-open-bar-elsie-penthouse-nyc-tickets-1979618219384?aff=elsie',
+    description: 'New Year’s Eve at Elsie Penthouse in Midtown Manhattan, with a live view of the ball drop, a five-hour premium open bar, two hours of passed hors d’oeuvres and a live guest DJ. 21 and over.',
     start: '2026-12-31T20:00:00-05:00', end: '2027-01-01T04:00:00-05:00', until: '2027-01-01T04:00:00-05:00' },
 ];

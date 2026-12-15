@@ -1,6 +1,6 @@
 // Structured data, crawler rules and the llms.txt summary.
 // Everything here is generated from src/content.mjs so it never drifts from what the pages say.
-import { venue as V, hours, menus, spaces, whatsOn, rooftopFaq, penthouseFaq, events } from './content.mjs';
+import { venue as V, hours, menus, spaces, whatsOn, penthouseNights, rooftopFaq, penthouseFaq, events } from './content.mjs';
 
 export const SITE = 'https://www.elsierooftop.com';
 const ROOFTOP_ID = `${SITE}/#rooftop`;
@@ -80,11 +80,12 @@ export const menuLd = () => ({
   })),
 });
 
-export const eventsLd = (now = Date.now()) => events.filter((e) => !e.until || now < Date.parse(e.until)).map((e) => ({
+// `where`: 'rooftop' or 'penthouse', so each floor's page lists its own events
+export const eventsLd = (where, now = Date.now()) => events.filter((e) => e.where === where && (!e.until || now < Date.parse(e.until))).map((e) => ({
   '@type': 'Event', name: e.name, description: e.description, startDate: e.start, ...(e.end ? { endDate: e.end } : {}),
   eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@id': e.where === 'penthouse' ? PENTHOUSE_ID : ROOFTOP_ID, '@type': 'Place', name: e.where === 'penthouse' ? 'Elsie Penthouse' : 'Elsie Rooftop', address: address(e.where === 'penthouse' ? '24th' : '25th') },
-  organizer: { '@id': ORG_ID }, image: [img(e.image)], typicalAgeRange: '21-',
+  organizer: e.organizer ? { '@type': 'Organization', name: e.organizer } : { '@id': ORG_ID }, image: [img(e.image)], typicalAgeRange: '21-',
   ...(e.free ? { isAccessibleForFree: true } : {}),
   offers: { '@type': 'Offer', url: e.url, availability: 'https://schema.org/InStock', ...(e.free ? { price: '0', priceCurrency: 'USD' } : {}) },
   ...(e.schedule ? { eventSchedule: { '@type': 'Schedule', byDay: `https://schema.org/${e.schedule.day}`, repeatFrequency: 'P1W', startTime: e.schedule.startTime, startDate: e.start.slice(0, 10), scheduleTimezone: 'America/New_York' } } : {}),
@@ -161,6 +162,10 @@ ${hoursLines}
 
 ${whatsOn.map((e) => `- ${e.name}: ${e.when}. ${e.note}`).join('\n')}
 - Tickets and the current calendar: ${V.ticketsUrl}
+
+## Ticketed nights at Elsie Penthouse
+
+${penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until)).map((e) => `- ${e.name}: ${e.when}. ${e.note}${e.url ? ` Tickets: ${e.url}` : ''}`).join('\n')}
 
 ## Private events
 
