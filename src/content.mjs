@@ -12,6 +12,8 @@ export const venue = {
   phoneHostHref: 'tel:+19296261126',
   emailInfo: 'info@elsierooftop.com',
   emailEvents: 'events@elsierooftop.com',
+  // Tripleseat lead form shown on the inquiry pages. The form id and key come from the Tripleseat account.
+  tripleseatForm: 'https://api.tripleseat.com/v1/leads/ts_script.js?lead_form_id=7904&public_key=df50152a351f263110dcd15e92b4df761471917b',
   reserveUrl: 'https://www.opentable.com/r/elsie-rooftop-new-york',
   ticketsUrl: 'https://tickets.elsierooftop.com/',
   instagram: 'https://www.instagram.com/elsierooftopny/',
@@ -280,7 +282,7 @@ export const penthouseFaq = [
     ['What kinds of events do you host?', 'Seated galas and dinners, weddings and receptions, corporate parties, brand launches, birthdays and DJ-led parties. Past events include a theater company’s 30th anniversary gala and New Year’s Eve.'],
     ['How many guests can it hold?', 'It depends on the room and the layout: a seated dinner, a standing reception and a dance party each fit differently. Tell us your headcount and format and the events team will confirm what works.'],
     ['Do you provide food and drinks?', 'Yes. Menus and bar packages are arranged with our events team when you book.'],
-    ['How do I book?', 'Send an inquiry from this site, email events@elsierooftop.com or call (929) 626-1126. Replies come through Tripleseat, our event platform, so check your spam folder if you have not heard back within 12 business hours.'],
+    ['How do I book?', 'Fill in the inquiry form on this site, email events@elsierooftop.com or call (929) 626-1126. Replies come through Tripleseat, our event platform, so check your spam folder if you have not heard back within 12 business hours.'],
     ['Can I book the Penthouse and the Rooftop together?', 'Yes. Ask the events team about using both floors for one event.'],
   ] },
   { group: 'Ticketed nights', items: [

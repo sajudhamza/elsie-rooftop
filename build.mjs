@@ -9,7 +9,7 @@ import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, roof
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '13'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '14'; // bump when site.css or site.js changes, so browsers fetch the new file
 // Each floor has its own pop-up: Penthouse pages show the Penthouse one, the rest show the Rooftop one
 const promoAttr = (theme) => {
   const p = theme === 'penthouse' ? penthousePromo : promo;
@@ -134,23 +134,11 @@ const faqItems = (items) => items.map(([q, a]) => `<details class="qa"><summary>
 const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const inquiryForm = (subject, withSpace) => `<form class="inquiry" data-to="${V.emailEvents}" data-subject="${subject}">
-  <div><label for="f-first">First name</label><input id="f-first" name="First name" autocomplete="given-name" required></div>
-  <div><label for="f-last">Last name</label><input id="f-last" name="Last name" autocomplete="family-name" required></div>
-  <div><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
-  <div><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
-  <div><label for="f-company">Company</label><input id="f-company" name="Company" autocomplete="organization"></div>
-  <div><label for="f-type">Event type</label><input id="f-type" name="Event type" placeholder="Birthday, wedding, company dinner"></div>
-  <div><label for="f-date">Event date</label><input id="f-date" name="Event date" type="date"></div>
-  <div><label for="f-guests">Number of guests</label><input id="f-guests" name="Guests" type="number" min="1" inputmode="numeric"></div>
-  <div><label for="f-start">Start time</label><input id="f-start" name="Start time" type="time"></div>
-  <div><label for="f-end">End time</label><input id="f-end" name="End time" type="time"></div>
-  ${withSpace ? `<div class="full"><label for="f-space">Space</label><select id="f-space" name="Space"><option value="">Not sure yet</option><option>Elsie Rooftop (25th floor)</option><option>Elsie Penthouse (24th floor)</option><option>Both floors</option></select></div>` : '<input type="hidden" name="Space" value="Elsie Penthouse (24th floor)">'}
-  <div class="full"><label for="f-notes">Anything else we should know?</label><textarea id="f-notes" name="Notes"></textarea></div>
-  <div class="full"><button class="btn" type="submit">Email inquiry</button></div>
-  <p class="hint full">This opens your email app with the details filled in, addressed to ${V.emailEvents}. Replies come through Tripleseat, our event platform. If you have not heard from us within 12 business hours, check your spam folder.</p>
-  <p class="hint full sent" hidden role="status">Your email app should now be open. If nothing happened, write to ${V.emailEvents} or call ${V.phoneHost}.</p>
-</form>`;
+const inquiryForm = () => `<div class="ts-form">
+  <script src="${V.tripleseatForm.replace(/&/g, '&amp;')}"></script>
+  <noscript><p>The inquiry form needs JavaScript. Email <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a> or call <a class="link" href="${V.phoneHostHref}">${V.phoneHost}</a> instead.</p></noscript>
+  <p class="hint">Replies come through Tripleseat, our event platform. If you have not heard from us within 12 business hours, check your spam folder. If the form does not appear, email <a href="mailto:${V.emailEvents}">${V.emailEvents}</a> or call <a href="${V.phoneHostHref}">${V.phoneHost}</a>.</p>
+</div>`;
 
 // Dated nights carry data-until, so the page drops them by itself once they have passed
 const liveNights = () => penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until));

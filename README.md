@@ -11,4 +11,4 @@ Static site. No dependencies beyond Node (to build) and any static file server.
 Preview locally: `python3 -m http.server 4173 --directory public`, then open http://localhost:4173
 
 The Penthouse sub-site lives at `/penthouse/` with its own navigation, events, gallery, press, FAQ and inquiry pages.
-The inquiry forms open a pre-filled email to events@elsierooftop.com. Swap in the Tripleseat lead form when going live.
+The inquiry pages embed the Tripleseat lead form. Its address (form id and key) is `tripleseatForm` in `src/content.mjs`.

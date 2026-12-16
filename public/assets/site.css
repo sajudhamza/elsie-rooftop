@@ -414,3 +414,17 @@ html.a11y-motion .hero-copy h1 span { opacity: 1; transform: none; }
 @media (max-width: 480px) { .glance > div { grid-template-columns: 1fr; } }
 details.qa summary .qa-q { font: 600 1.125rem/1.4 var(--text); text-transform: none; letter-spacing: 0; margin: 0; }
 html.a11y-font .qa-q { font-size: 1.125rem !important; }
+
+/* Tripleseat lead form: shown on a light card so its own styles read well on both themes */
+.ts-form { background: #fff; color: #14231d; padding: clamp(18px, 3vw, 32px); border: 1px solid #c9c3b3; border-radius: 2px; min-width: 0; overflow-x: auto; }
+.ts-form .hint { font-size: .8125rem; color: #56655e; margin-top: 16px; max-width: none; }
+.ts-form .hint a { color: inherit; }
+#tripleseat_embed_form { font: 400 1rem/1.4 var(--text); color: #14231d; }
+#tripleseat_embed_form table { width: 100%; border-collapse: collapse; }
+#tripleseat_embed_form table td { padding: 6px 6px 6px 0; }
+#tripleseat_embed_form h2 { font: 400 1.6rem/1 var(--display); text-transform: uppercase; margin: 22px 0 6px; color: #285c4c; }
+#tripleseat_embed_form label { font-weight: 600; font-size: .9375rem; margin-bottom: 4px; }
+#tripleseat_embed_form input[type="text"], #tripleseat_embed_form input[type="email"], #tripleseat_embed_form input[type="tel"], #tripleseat_embed_form select, #tripleseat_embed_form textarea { width: 100%; max-width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #8b8674; border-radius: 2px; font: 400 1rem/1.4 var(--text); background: #fff; color: #14231d; box-sizing: border-box; }
+#tripleseat_embed_form textarea { min-height: 110px; }
+#tripleseat_embed_form input[type="submit"], #tripleseat_embed_form button[type="submit"], #tripleseat_embed_form #lead_form_submit input { min-height: 48px; padding: 0 26px; border: 0; border-radius: 2px; background: #285c4c; color: #fff; font: 600 .9375rem/1 var(--text); cursor: pointer; }
+@media (max-width: 620px) { #tripleseat_embed_form table, #tripleseat_embed_form tbody, #tripleseat_embed_form tr, #tripleseat_embed_form td { display: block; width: 100%; } }
