@@ -169,7 +169,7 @@ ${penthouseNights.filter((e) => !e.until || Date.now() < Date.parse(e.until)).ma
 
 ## Private events
 
-Elsie Rooftop has six event spaces on the roof: ${spaces.map((s) => s.name).join(', ')}. Elsie Penthouse on the 24th floor adds a Ballroom and a Parlor for weddings, galas, corporate events and parties. Inquiries: ${V.emailEvents}, ${V.phoneHost}.
+Elsie Rooftop has five event spaces on the roof: ${spaces.map((s) => s.name).join(', ')}. Elsie Penthouse on the 24th floor adds a Ballroom and a Parlor for weddings, galas, corporate events and parties. Inquiries: ${V.emailEvents}, ${V.phoneHost}.
 
 ## Common questions about Elsie Rooftop
 

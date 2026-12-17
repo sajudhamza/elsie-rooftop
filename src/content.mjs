@@ -39,7 +39,6 @@ export const spaces = [
   { name: 'Times Square Terrace', img: 'space-times-square-terrace', note: 'A long, open-sided terrace looking north toward Times Square.' },
   { name: 'Empire State Terrace', img: 'space-empire-terrace', note: 'Draped ceiling, bar seating and a straight line of sight to the Empire State Building.' },
   { name: '39th Street Terrace', img: 'space-39th-terrace', note: 'The quiet corner: open sky, hedges and a few tables.' },
-  { name: 'Ballroom', img: 'ballroom-drapes', note: 'White drapery, lanterns and windows on three sides for seated dinners and receptions.' },
 ];
 
 export const whatsOn = [
@@ -267,7 +266,7 @@ export const rooftopFaq = [
   ['Does Elsie Rooftop have bottle service?', 'Yes. Bottles of vodka, tequila, gin, whiskey, cognac and champagne are on the menu, from $375.'],
   ['Are there non-alcoholic drinks?', 'Yes. There are three mocktails at $18: the Free Spirit, a non-alcoholic margarita made with Almave blue agave, the Crimson Bloom and the Sweet Escape. Heineken 0.0 is $8, and brunch has coffee, tea, espresso and juices.'],
   ['What events happen at Elsie Rooftop?', 'Regular nights include Elsie Rewind on Sundays, Salsa on the Rooftop on select Fridays, Velvet & Vinyl on select Saturdays and weekend brunch, plus seasonal parties such as New Year’s Eve and Halloween. Dates and tickets are at tickets.elsierooftop.com.'],
-  ['Can I host a private event at Elsie Rooftop?', 'Yes. There are six event spaces on the roof and the Elsie Penthouse on the 24th floor, for anything from an intimate dinner to a full-scale wedding or corporate party. Email events@elsierooftop.com or call (929) 626-1126.'],
+  ['Can I host a private event at Elsie Rooftop?', 'Yes. There are five event spaces on the roof and the Elsie Penthouse on the 24th floor, for anything from an intimate dinner to a full-scale wedding or corporate party. Email events@elsierooftop.com or call (929) 626-1126.'],
   ['How do I get there?', 'We are at 1412 Broadway between 39th and 40th Streets. Take the elevator to the 25th floor. Times Sq–42 St and 42 St–Bryant Pk stations are each a few minutes’ walk.'],
   ['Is Elsie accessible?', 'Yes. The rooftop is reached by elevator and has an accessible entrance and restroom. Service animals are welcome.'],
   ['Who is Elsie Rooftop named after?', 'Elsie de Wolfe, also known as Lady Mendl, the American decorator often called the first professional interior designer. The rooftop opened in 2018.'],

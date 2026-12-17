@@ -207,7 +207,7 @@ page({
 </section>
 
 <section class="sec">
-  <div class="wrap"><div class="sec-head"><h2>Host the unforgettable</h2><p>Six distinct spaces on the roof, plus the Elsie Penthouse on the 24th floor. We host everything from intimate dinners to full-scale weddings.</p></div></div>
+  <div class="wrap"><div class="sec-head"><h2>Host the unforgettable</h2><p>Five distinct spaces on the roof, plus the Elsie Penthouse on the 24th floor. We host everything from intimate dinners to full-scale weddings.</p></div></div>
   <div class="rail" tabindex="0" aria-label="Event spaces">
     ${spaces.map((s) => `<article class="card">${frame(s.img, `${s.name} at Elsie Rooftop`, 'r-45', '380px')}<h3>${s.name}</h3><p>${s.note}</p></article>`).join('')}
   </div>
@@ -250,7 +250,7 @@ page({
       <div><dt>Brunch</dt><dd>Saturdays and Sundays, 11am to 3pm, with a 90-minute bottomless option at $45 per person.</dd></div>
       <div><dt>Age and dress</dt><dd>All ages until 7pm, 21 and over after. Business or smart casual dress is suggested.</dd></div>
       <div><dt>Reservations</dt><dd>Book on <a class="link" href="${V.reserveUrl}" rel="noopener">OpenTable</a> or call <a class="link" href="${V.phoneMainHref}">${V.phoneMain}</a>. Parties of 8 or more: <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a>.</dd></div>
-      <div><dt>Private events</dt><dd>Six spaces on the roof and the Elsie Penthouse on the 24th floor, for dinners, weddings and corporate parties.</dd></div>
+      <div><dt>Private events</dt><dd>Five spaces on the roof and the Elsie Penthouse on the 24th floor, for dinners, weddings and corporate parties.</dd></div>
     </dl>
     <div class="actions"><a class="link" href="/faq/">More questions answered</a></div>
   </div>
@@ -299,7 +299,7 @@ ${pageHead('About Elsie Rooftop', 'A villa on the roof, named for the woman who 
     <div class="grid-3">
       <article class="card">${frame('bar-day', 'The marble bar and arched mirrors in daylight', 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>The bar</h3><p>A marble bar, burnished mirrors and arched doors, designed by Delphine Mauroit when Elsie opened in 2018.</p></article>
       <article class="card">${frame('garden-banquettes', 'Banquettes under hanging ferns along the terrace windows', 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>The terraces</h3><p>Wraparound terraces with banquettes, hedges and hanging ferns, enclosed and heated when the weather turns.</p></article>
-      <article class="card">${frame('ballroom-lounge', 'The draped ballroom with lanterns and low seating', 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>The ballroom</h3><p>White drapery, lanterns and windows on three sides, for dinners, receptions and dancing.</p></article>
+      <article class="card">${frame('terrace-palms', 'Palms framing the Midtown skyline from the terrace', 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>The view</h3><p>The Midtown skyline on every side, with the Empire State Building in sight from the terraces.</p></article>
     </div>
   </div>
 </section>
@@ -361,9 +361,9 @@ ${pageHead("What's on", 'From Salsa on the Rooftop to Velvet & Vinyl, our calend
 
 page({
   path: '/private-events/', title: 'Private Events: Rooftop Event Space in Midtown Manhattan | Elsie Rooftop',
-  desc: 'Host a private event at Elsie Rooftop or Elsie Penthouse in Midtown NYC: six rooftop spaces and a 24th-floor event floor for dinners, weddings and corporate parties.',
+  desc: 'Host a private event at Elsie Rooftop or Elsie Penthouse in Midtown NYC: five rooftop spaces and a 24th-floor event floor for dinners, weddings and corporate parties.',
   body: `
-${pageHead('Host the unforgettable', 'Six spaces on the roof and a full event floor below, for anything from an intimate dinner to a full-scale wedding.', 'party-bar', 'Guests mingling by the main bar during a private event')}
+${pageHead('Host the unforgettable', 'Five spaces on the roof and a full event floor below, for anything from an intimate dinner to a full-scale wedding.', 'party-bar', 'Guests mingling by the main bar during a private event')}
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2>The spaces</h2><p>Book one, combine a few, or take the whole roof. For parties of 8 or more, start with the events team.</p></div>
@@ -372,7 +372,7 @@ ${pageHead('Host the unforgettable', 'Six spaces on the roof and a full event fl
 </section>
 ${V.tourUrl ? `<section class="sec sec-alt" id="tour">
   <div class="wrap">
-    <div class="sec-head"><h2>Walk through it first</h2><p>Take the 3D tour to move through the bar, the terraces and the ballroom before you visit.</p></div>
+    <div class="sec-head"><h2>Walk through it first</h2><p>Take the 3D tour to move through the bar and the terraces before you visit.</p></div>
     <iframe class="map" style="filter:none" src="${esc(V.tourUrl)}" title="3D virtual tour of Elsie Rooftop" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
     <p class="fine" style="margin-top:14px"><a href="${esc(V.tourUrl)}" rel="noopener">Open the tour in a new window</a></p>
   </div>
@@ -397,12 +397,12 @@ ${V.tourUrl ? `<section class="sec sec-alt" id="tour">
 
 const galleryRooftop = [
   ['bar-chandelier', 'The main bar under the brass chandelier', 'venue'], ['martini-skyline', 'A martini against the skyline', 'drinks'], ['greenhouse-terrace', 'The glass-roofed terrace', 'venue'], ['sliders-martini', 'Sliders and a martini', 'food'],
-  ['lantern', 'A lantern among the ferns', 'venue'], ['ballroom-drapes', 'The draped ballroom', 'venue'], ['basil-coupe', 'A basil cocktail in a coupe', 'drinks'], ['terrace-doors', 'Doors open onto the covered terrace', 'venue'],
+  ['lantern', 'A lantern among the ferns', 'venue'], ['basil-coupe', 'A basil cocktail in a coupe', 'drinks'], ['terrace-doors', 'Doors open onto the covered terrace', 'venue'],
   ['deviled-eggs', 'Deviled eggs', 'food'], ['garden-banquettes', 'Banquettes under hanging ferns', 'venue'], ['orchid-highball', 'A violet highball with an orchid', 'drinks'], ['friends-terrace', 'Friends on the terrace', 'people'],
   ['terrace-palms', 'Palms framing the Midtown view', 'venue'], ['kabobs', 'Thai chicken kabobs', 'food'], ['bar-night', 'The bar at night', 'venue'], ['menu-cocktail', 'A coupe beside the Elsie menu', 'drinks'],
   ['party-bar', 'A party at the main bar', 'people'], ['crudo-wine', 'Crudo and white wine', 'food'], ['palm-lounge', 'Lounge seating under the glass roof', 'venue'], ['back-bar', 'The mirrored back bar', 'venue'],
   ['disco-ball', 'A gold mirror ball', 'venue'], ['flatbread', 'Margherita flatbread', 'food'], ['glass-roof-lounge', 'The lounge under the glass roof', 'venue'], ['menu-reserved', 'A reserved table', 'drinks'],
-  ['ballroom-lounge', 'Low seating in the ballroom', 'venue'], ['hummus', 'Red pepper hummus with pita', 'food'], ['courtyard', 'A hedge-lined terrace corner', 'venue'], ['wine-banquette', 'Wine on a banquette table', 'drinks'],
+  ['hummus', 'Red pepper hummus with pita', 'food'], ['courtyard', 'A hedge-lined terrace corner', 'venue'], ['wine-banquette', 'Wine on a banquette table', 'drinks'],
   ['banquette-row', 'A row of banquettes along the windows', 'venue'], ['chandelier-detail', 'The chandelier from below', 'venue'],
   ['guest-cocktail', 'A guest with a green cocktail', 'people'], ['pink-coupe', 'A pink cocktail with a cucumber ribbon', 'drinks'], ['octopus', 'Grilled octopus', 'food'], ['cheers-table', 'A toast over a full table', 'people'],
   ['citrus-sour', 'A sour with a dried citrus wheel', 'drinks'], ['watermelon-salad', 'Watermelon and feta salad', 'food'], ['bartender-pour', 'A bartender pouring at the marble bar', 'people'], ['old-fashioned', 'An old fashioned in sunlight', 'drinks'],
@@ -420,7 +420,7 @@ const masonry = (items) => `<div class="masonry">${items.map(([n, a, c]) => `<bu
 
 page({
   path: '/gallery/', title: 'Photos of Elsie Rooftop | Midtown NYC Rooftop Bar',
-  desc: 'Photos of Elsie Rooftop: the bar, the terraces, the ballroom, cocktails and food.',
+  desc: 'Photos of Elsie Rooftop: the bar, the terraces, cocktails and food.',
   body: `
 ${pageHead('Gallery', 'The bar, the terraces, the plates and the people.')}
 <section class="sec"><div class="wrap">
