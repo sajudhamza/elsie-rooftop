@@ -116,7 +116,7 @@ ${body}
         </ul>
       </div>
     </div>
-    <div class="foot-base"><span>© ${new Date().getFullYear()} Elsie Rooftop</span><span>All ages until 7pm. 21 and over after 7pm.</span><span>Powered by The Wiry</span></div>
+    <div class="foot-base"><span>© ${new Date().getFullYear()} Elsie Rooftop</span><span>All ages until 7pm. 21 and over after 7pm.</span><span><a href="/accessibility/">Accessibility statement</a></span><span>Powered by The Wiry</span></div>
   </div>
 </footer>
 <script src="/assets/site.js?v=${VER}" defer></script>
@@ -370,6 +370,13 @@ ${pageHead('Host the unforgettable', 'Six spaces on the roof and a full event fl
     <div class="grid-3">${spaces.map((s) => `<article class="card">${frame(s.img, `${s.name} at Elsie Rooftop`, 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>${s.name}</h3><p>${s.note}</p></article>`).join('')}</div>
   </div>
 </section>
+${V.tourUrl ? `<section class="sec sec-alt" id="tour">
+  <div class="wrap">
+    <div class="sec-head"><h2>Walk through it first</h2><p>Take the 3D tour to move through the bar, the terraces and the ballroom before you visit.</p></div>
+    <iframe class="map" style="filter:none" src="${esc(V.tourUrl)}" title="3D virtual tour of Elsie Rooftop" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+    <p class="fine" style="margin-top:14px"><a href="${esc(V.tourUrl)}" rel="noopener">Open the tour in a new window</a></p>
+  </div>
+</section>` : ''}
 <section class="band">
   <div class="wrap">
     <div><span class="big" aria-hidden="true">24</span><h2>Need a whole floor?</h2><p class="lede">Elsie Penthouse has a ballroom and a parlor one floor below the roof, set up for seated dinners, receptions and dancing.</p><div class="actions"><a class="btn btn-brass" href="/penthouse/">Explore the Penthouse</a></div></div>
@@ -425,7 +432,7 @@ ${pageHead('Gallery', 'The bar, the terraces, the plates and the people.')}
 
 page({
   path: '/press/', title: 'Press Coverage of Elsie Rooftop | Midtown NYC Rooftop Bar',
-  desc: 'Press coverage of Elsie Rooftop from Time Out New York, amNewYork, BroadwayWorld, Metropolis, The Infatuation and more.',
+  desc: 'Press coverage of Elsie Rooftop from Forbes, Time Out New York, amNewYork, BroadwayWorld, Metropolis, The Infatuation and more.',
   body: `
 ${pageHead('Press', 'What has been written about Elsie since the doors opened in 2018.')}
 <section class="sec"><div class="wrap">
@@ -491,6 +498,46 @@ ${pageHead('Questions about Elsie Rooftop', 'Hours, prices, the view, brunch, re
   <div>${rooftopFaq.map(([q, a]) => `<details class="qa" open><summary><h2 class="qa-q">${esc(q)}</h2></summary><p>${esc(a)}</p></details>`).join('')}</div>
 </div></section>
 <section class="cta"><div class="wrap"><h2>Ready to come up?</h2><div class="actions" style="margin:0"><a class="btn" href="${V.reserveUrl}" rel="noopener">Reserve a table</a></div></div></section>`,
+});
+
+const a11yFeatures = ['Accessible public entrance', 'Accessible elevator, with an accessible route to it from the public entrance', 'Accessible emergency exit', 'Accessible public restroom', 'Visual (strobe light) alarms', 'Braille signage throughout', 'Accessible food and beverage service at Elsie Rooftop', 'Service animals are welcome'];
+const a11yTools = ['Larger or smaller text', 'High contrast', 'Highlighted links and buttons', 'Marked headings', 'A plain, readable font', 'Animations switched off'];
+
+page({
+  path: '/accessibility/', title: 'Accessibility at Elsie Rooftop | Midtown NYC Rooftop Bar',
+  desc: 'Accessibility at Elsie Rooftop: the accessible features of the venue at 1412 Broadway, the standards this website follows, and how to tell us about a problem.',
+  body: `
+${pageHead('Accessibility at Elsie Rooftop', 'We want guests of all abilities to enjoy Elsie, on the roof and on this website.')}
+<section class="sec"><div class="wrap faq-layout">
+  <aside><h2>At the venue</h2></aside>
+  <div>
+    <p class="lede">Elsie Rooftop is on the 25th floor of ${V.street.replace(/,.*/, '')} and is reached by elevator from the lobby.</p>
+    <ul class="rows" style="margin-top:24px">${a11yFeatures.map((f) => `<li><span class="n">${f}</span></li>`).join('')}</ul>
+    <p style="margin-top:24px">Elsie Rooftop is ADA compliant in accordance with the Department of Justice 2010 ADA Standards for Accessible Design. If you would like to check a detail before you visit, call <a class="link" href="${V.phoneMainHref}">${V.phoneMain}</a> and we will help you plan.</p>
+  </div>
+</div></section>
+<section class="sec sec-alt"><div class="wrap faq-layout">
+  <aside><h2>On this website</h2></aside>
+  <div>
+    <p class="lede">We base our website accessibility standards on the Web Content Accessibility Guidelines (WCAG) 2.1, level A and AA.</p>
+    <p style="margin-top:20px">We work to maintain, assess and improve the usability of this site, so it works with a keyboard, with screen readers and with other assistive technology.</p>
+    <p style="margin-top:20px">The accessibility button in the corner of every page opens a set of display options. Your choices are remembered as you move around the site.</p>
+    <ul class="rows" style="margin-top:24px">${a11yTools.map((f) => `<li><span class="n">${f}</span></li>`).join('')}</ul>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap faq-layout">
+  <aside><h2>Other services</h2></aside>
+  <div>
+    <p>Some parts of this site come from other companies, including OpenTable for reservations, Tripleseat for event inquiries, Google Maps, and ticketing pages for our events. We link to <a class="link" href="${V.instagram}" rel="noopener">Instagram</a> and <a class="link" href="${V.facebook}" rel="noopener">Facebook</a> too. These services may have accessibility issues that are beyond our control. If one of them gets in your way, contact us and we will take your reservation or inquiry by phone or email.</p>
+  </div>
+</div></section>
+<section class="sec sec-alt"><div class="wrap faq-layout">
+  <aside><h2>We welcome feedback</h2></aside>
+  <div>
+    <p class="lede">If you have difficulty using this website, or a question about access at the venue, tell us.</p>
+    <p style="margin-top:20px">Call <a class="link" href="${V.phoneMainHref}">${V.phoneMain}</a> or email <a class="link" href="mailto:${V.emailInfo}">${V.emailInfo}</a> with a description of the problem and your contact details. Your experience matters to us.</p>
+  </div>
+</div></section>`,
 });
 
 /* ---------- PENTHOUSE (sub-site at /penthouse/) ---------- */

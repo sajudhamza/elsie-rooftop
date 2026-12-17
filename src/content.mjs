@@ -13,6 +13,8 @@ export const venue = {
   emailInfo: 'info@elsierooftop.com',
   emailEvents: 'events@elsierooftop.com',
   // Tripleseat lead form shown on the inquiry pages. The form id and key come from the Tripleseat account.
+  // Matterport share link, e.g. https://my.matterport.com/show/?m=XXXXXXXXXXX. The tour section on Private Events appears once this is set.
+  tourUrl: '',
   tripleseatForm: 'https://api.tripleseat.com/v1/leads/ts_script.js?lead_form_id=7904&public_key=df50152a351f263110dcd15e92b4df761471917b',
   reserveUrl: 'https://www.opentable.com/r/elsie-rooftop-new-york',
   ticketsUrl: 'https://tickets.elsierooftop.com/',
@@ -235,6 +237,7 @@ export const menus = {
 
 // Press: every entry was opened and read on 17 Nov 2026. Summaries are paraphrased.
 export const press = [
+  { pub: 'Forbes', title: '20 Festive Cocktails And Decadent Dishes To Celebrate The Holiday Season', date: 'December 2026', url: 'https://www.forbes.com/sites/alywalansky/2026/12/11/20-festive-cocktails-and-decadent-dishes-to-celebrate-the-holiday-season/', note: 'A holiday roundup that features Winter Wonderland, our icy blue spritz with elderflower, Prosecco and edible glitter.', scope: 'rooftop' },
   { pub: 'amNewYork', title: 'Elsie Rooftop brings cozy yet elevated vibes to Midtown', date: 'August 2025', url: 'https://www.amny.com/lifestyle/eat-and-drink/elsie-rooftop-cozy-elevated-vibes-midtown/', note: 'A feature on weekend brunch, the evening menu and Salsa Night, with managing partner Eric Biberman.', scope: 'rooftop' },
   { pub: 'BroadwayWorld', title: 'Rooftop Season: 10 Enticing Venues in NYC', date: 'April 2026', url: 'https://www.broadwayworld.com/bwwfood-wine/article/ROOFTOP-SEASON-10-Enticing-Venues-in-NYC-20260424', note: 'Names Elsie among ten rooftops to visit, noting the art deco design, weekly events and brunch.', scope: 'rooftop' },
   { pub: 'Time Out New York', title: 'This new luxe members-only club just opened near Bryant Park', date: 'January 2025', url: 'https://www.timeout.com/newyork/news/this-new-luxe-members-only-club-just-opened-near-bryant-park-011325', note: "Reports the opening of Wolfe's Den, the members club inside Elsie Rooftop.", scope: 'rooftop' },
