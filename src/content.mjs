@@ -14,7 +14,7 @@ export const venue = {
   emailEvents: 'events@elsierooftop.com',
   // Tripleseat lead form shown on the inquiry pages. The form id and key come from the Tripleseat account.
   // Matterport share link, e.g. https://my.matterport.com/show/?m=XXXXXXXXXXX. The tour section on Private Events appears once this is set.
-  tourUrl: '',
+  tourUrl: 'https://my.matterport.com/show/?m=jeuAt2gzE9T',
   tripleseatForm: 'https://api.tripleseat.com/v1/leads/ts_script.js?lead_form_id=7904&public_key=df50152a351f263110dcd15e92b4df761471917b',
   reserveUrl: 'https://www.opentable.com/r/elsie-rooftop-new-york',
   ticketsUrl: 'https://tickets.elsierooftop.com/',
