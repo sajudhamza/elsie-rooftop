@@ -1,4 +1,4 @@
-// Small behaviours only: mobile nav, open-now status, gallery lightbox + filters, menu tab highlight, inquiry email.
+// Small behaviours only: pop-up flyer, accessibility options, mobile nav, open-now status, gallery filters and lightbox, menu tab highlight.
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -12,7 +12,8 @@
     });
   }
 
-  // Pop-up, one for the Rooftop pages and one for the Penthouse pages (set in src/content.mjs). Stops by itself once its end time has passed.
+  // Pop-up flyer, one for the Rooftop pages and one for the Penthouse pages (set in src/content.mjs).
+  // It stops by itself once its end time has passed, and stays away for a day after a visitor closes it.
   var promoRaw = document.body.getAttribute('data-promo');
   if (promoRaw && typeof HTMLDialogElement !== 'undefined') {
     try {
@@ -36,8 +37,8 @@
 
   // Accessibility toolbar: a floating button that opens display options. Choices are remembered per browser.
   (function () {
-    var root = document.documentElement, KEY = 'a11y-prefs', prefs = { size: 0 };
-    try { prefs = JSON.parse(localStorage.getItem(KEY)) || prefs; } catch (e) { /* storage blocked */ }
+    var root = document.documentElement, KEY = 'a11y-prefs', MAX_SIZE = 4, prefs = { size: 0 }, saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* storage blocked or not JSON */ }
     var toggles = [
       ['contrast', 'High contrast'],
       ['links', 'Highlight links and buttons'],
@@ -45,6 +46,11 @@
       ['font', 'Readable font'],
       ['motion', 'Stop animations'],
     ];
+    // Stored choices are read back as plain on/off values and a text size step within range, nothing else.
+    if (saved && typeof saved === 'object') {
+      toggles.forEach(function (t) { prefs[t[0]] = saved[t[0]] === true; });
+      prefs.size = Math.min(MAX_SIZE, Math.max(0, parseInt(saved.size, 10) || 0));
+    }
     var apply = function () {
       toggles.forEach(function (t) { root.classList.toggle('a11y-' + t[0], !!prefs[t[0]]); });
       root.style.fontSize = prefs.size ? (100 + prefs.size * 12.5) + '%' : '';
@@ -67,8 +73,8 @@
 
     var sync = function () {
       toggles.forEach(function (t) { $('[data-a11y="' + t[0] + '"]', panel).setAttribute('aria-pressed', prefs[t[0]] ? 'true' : 'false'); });
-      $('[data-a11y="smaller"]', panel).disabled = (prefs.size || 0) <= 0;
-      $('[data-a11y="larger"]', panel).disabled = (prefs.size || 0) >= 4;
+      $('[data-a11y="smaller"]', panel).disabled = prefs.size <= 0;
+      $('[data-a11y="larger"]', panel).disabled = prefs.size >= MAX_SIZE;
     };
     var setOpen = function (open) {
       panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -81,14 +87,14 @@
       var k = b.getAttribute('data-a11y');
       if (k === 'close') return setOpen(false);
       if (k === 'reset') prefs = { size: 0 };
-      else if (k === 'larger') prefs.size = Math.min(4, (prefs.size || 0) + 1);
-      else if (k === 'smaller') prefs.size = Math.max(0, (prefs.size || 0) - 1);
+      else if (k === 'larger') prefs.size = Math.min(MAX_SIZE, prefs.size + 1);
+      else if (k === 'smaller') prefs.size = Math.max(0, prefs.size - 1);
       else prefs[k] = !prefs[k];
       apply(); sync();
     });
   })();
 
-  // Limited-time menu sections remove themselves once their end date has passed.
+  // Dated content (limited-time menu sections, ticketed nights) removes itself once its end time has passed.
   $$('[data-until]').forEach(function (el) { if (Date.now() >= Date.parse(el.getAttribute('data-until'))) el.remove(); });
 
   // Mobile nav
@@ -118,7 +124,12 @@
       else {
         for (var i = 1; i <= 7; i++) { var d = hours[(idx + i) % 7]; if (d.open !== null) { msg = 'Closed now. Opens ' + (i === 1 ? 'tomorrow' : d.day) + ' at ' + fmt(d.open); break; } }
       }
-      var out = $('[data-status]'); if (out) { out.innerHTML = '<span class="dot' + (on ? ' on' : '') + '"></span><strong>' + msg + '</strong>'; }
+      var out = $('[data-status]');
+      if (out) {
+        var dot = document.createElement('span'), text = document.createElement('strong');
+        dot.className = on ? 'dot on' : 'dot'; text.textContent = msg;
+        out.replaceChildren(dot, text);
+      }
       $$('[data-day]').forEach(function (li) { if (parseInt(li.getAttribute('data-day'), 10) === idx) li.classList.add('today'); });
     } catch (e) { /* leave the static hours in place */ }
   }
@@ -163,18 +174,5 @@
       es.forEach(function (e) { if (e.isIntersecting) tabs.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
     }, { rootMargin: '-30% 0px -60% 0px' });
     $$('.menu-sec').forEach(function (s) { io.observe(s); });
-  }
-
-  // Inquiry form: there is no server behind this static site, so the form opens a pre-filled email.
-  var form = $('form.inquiry');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = new FormData(form), lines = [];
-      d.forEach(function (v, k) { if (v) lines.push(k + ': ' + v); });
-      var subject = (form.getAttribute('data-subject') || 'Event inquiry') + (d.get('Event type') ? ' - ' + d.get('Event type') : '');
-      window.location.href = 'mailto:' + form.getAttribute('data-to') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      var note = $('.sent', form); if (note) note.hidden = false;
-    });
   }
 })();

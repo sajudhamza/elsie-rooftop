@@ -1,7 +1,6 @@
 // All site copy and data lives here. Edit this file, then run `node build.mjs`.
 
 export const venue = {
-  name: 'Elsie Rooftop',
   street: '1412 Broadway, 25th Floor',
   city: 'New York, NY 10018',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Elsie+Rooftop+1412+Broadway+New+York+NY+10018',
@@ -12,9 +11,10 @@ export const venue = {
   phoneHostHref: 'tel:+19296261126',
   emailInfo: 'info@elsierooftop.com',
   emailEvents: 'events@elsierooftop.com',
-  // Tripleseat lead form shown on the inquiry pages. The form id and key come from the Tripleseat account.
-  // Matterport share link, e.g. https://my.matterport.com/show/?m=XXXXXXXXXXX. The tour section on Private Events appears once this is set.
+  // Matterport share link. The tour section on Private Events shows only while this is set.
   tourUrl: 'https://my.matterport.com/show/?m=jeuAt2gzE9T',
+  // Tripleseat lead form shown on the inquiry pages. The form id and key come from the Tripleseat account;
+  // the key is a public one, made to sit in a web page.
   tripleseatForm: 'https://api.tripleseat.com/v1/leads/ts_script.js?lead_form_id=7904&public_key=df50152a351f263110dcd15e92b4df761471917b',
   reserveUrl: 'https://www.opentable.com/r/elsie-rooftop-new-york',
   ticketsUrl: 'https://tickets.elsierooftop.com/',
@@ -22,7 +22,7 @@ export const venue = {
   facebook: 'https://www.facebook.com/elsierooftop/',
 };
 
-// 0 = Sunday. Times are 24h; a close time past midnight is written as 24+.
+// Monday first. Times are 24h; a close time past midnight is written as 24+ (28 = 4am).
 export const hours = [
   { day: 'Monday', open: 17, close: 24 },
   { day: 'Tuesday', open: 17, close: 24 },

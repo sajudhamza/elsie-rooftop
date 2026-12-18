@@ -10,6 +10,7 @@ const GEO = { '@type': 'GeoCoordinates', latitude: 40.7537642, longitude: -73.98
 const img = (n) => `${SITE}/assets/img/${n}-1800.webp`;
 const hhmm = (h) => `${String(h % 24).padStart(2, '0')}:00`;
 const fmtHour = (h) => { h %= 24; return `${h % 12 || 12}${h >= 12 ? 'pm' : 'am'}`; };
+const tel = (href) => href.replace('tel:', ''); // 'tel:+16468342291' -> '+16468342291'
 
 const address = (floor) => ({ '@type': 'PostalAddress', streetAddress: `1412 Broadway, ${floor} Floor`, addressLocality: 'New York', addressRegion: 'NY', postalCode: '10018', addressCountry: 'US' });
 
@@ -17,14 +18,14 @@ const openingHours = () => hours.filter((d) => d.open !== null).map((d) => ({
   '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${d.day}`, opens: hhmm(d.open), closes: hhmm(d.close),
 }));
 
-export const rooftopLd = () => ({
+const rooftopLd = () => ({
   '@type': ['BarOrPub', 'EventVenue'],
   '@id': ROOFTOP_ID,
   name: 'Elsie Rooftop',
   alternateName: 'Elsie Rooftop NYC',
   description: 'Elsie Rooftop is a year-round rooftop bar and event space on the 25th floor of 1412 Broadway in Midtown Manhattan, near Bryant Park and Times Square. It serves signature cocktails, shareable plates and weekend brunch, with an indoor lounge, enclosed heated terraces and views of the Empire State Building.',
   url: `${SITE}/`,
-  telephone: '+1-646-834-2291',
+  telephone: tel(V.phoneMainHref),
   email: V.emailInfo,
   address: address('25th'),
   geo: GEO,
@@ -42,13 +43,13 @@ export const rooftopLd = () => ({
   knowsAbout: ['Rooftop bars in Midtown Manhattan', 'Rooftop brunch in New York City', 'Private event venues in New York City'],
 });
 
-export const penthouseLd = () => ({
+const penthouseLd = () => ({
   '@type': 'EventVenue',
   '@id': PENTHOUSE_ID,
   name: 'Elsie Penthouse',
   description: 'Elsie Penthouse is a private event space on the 24th floor of 1412 Broadway in Midtown Manhattan, one floor below Elsie Rooftop. It has a Ballroom and a Parlor and hosts weddings, galas, corporate events and ticketed nights.',
   url: `${SITE}/penthouse/`,
-  telephone: '+1-929-626-1126',
+  telephone: tel(V.phoneHostHref),
   email: V.emailEvents,
   address: address('24th'),
   geo: GEO,
@@ -62,8 +63,8 @@ const orgLd = () => ({
   '@type': 'Organization', '@id': ORG_ID, name: 'Elsie Rooftop', url: `${SITE}/`,
   logo: `${SITE}/assets/img/logo-green.png`, sameAs: [V.instagram, V.facebook],
   contactPoint: [
-    { '@type': 'ContactPoint', contactType: 'reservations', telephone: '+1-646-834-2291', email: V.emailInfo },
-    { '@type': 'ContactPoint', contactType: 'private events', telephone: '+1-929-626-1126', email: V.emailEvents },
+    { '@type': 'ContactPoint', contactType: 'reservations', telephone: tel(V.phoneMainHref), email: V.emailInfo },
+    { '@type': 'ContactPoint', contactType: 'private events', telephone: tel(V.phoneHostHref), email: V.emailEvents },
   ],
 });
 const siteLd = () => ({ '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Elsie Rooftop', url: `${SITE}/`, publisher: { '@id': ORG_ID } });

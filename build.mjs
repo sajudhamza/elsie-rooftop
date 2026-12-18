@@ -3,19 +3,19 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, graphFor, menuLd, eventsLd, faqLd as faqNode, robotsTxt, llmsTxt } from './src/seo.mjs';
+import { SITE, graphFor, menuLd, eventsLd, faqLd, robotsTxt, llmsTxt } from './src/seo.mjs';
 import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, rooftopFaq, penthouseFaq, promo, penthousePromo } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '14'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '15'; // bump when site.css or site.js changes, so browsers fetch the new file
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // Each floor has its own pop-up: Penthouse pages show the Penthouse one, the rest show the Rooftop one
 const promoAttr = (theme) => {
   const p = theme === 'penthouse' ? penthousePromo : promo;
   return p && Date.now() < Date.parse(p.until) ? ` data-promo="${esc(JSON.stringify(p))}"` : '';
 };
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 const img = (name, alt, sizes = '(max-width: 860px) 100vw, 50vw', eager = false) => {
   const [w, h] = dims[name] || [900, 600];
@@ -47,11 +47,11 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, extraLd = [] }) =>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="https://www.elsierooftop.com${path}">
+<link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.elsierooftop.com${path}">
+<meta property="og:url" content="${SITE}${path}">
 <meta property="og:site_name" content="Elsie Rooftop">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,7 +59,7 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, extraLd = [] }) =>
 <meta name="geo.region" content="US-NY">
 <meta name="geo.placename" content="New York">
 <meta name="geo.position" content="40.7537642;-73.986739">
-<meta property="og:image" content="https://www.elsierooftop.com/assets/img/${isPh ? 'ph-lounge' : 'bar-chandelier'}-1800.webp">
+<meta property="og:image" content="${SITE}/assets/img/${isPh ? 'ph-lounge' : 'bar-chandelier'}-1800.webp">
 <meta name="theme-color" content="${isPh ? '#120b08' : '#12352b'}">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,10 +73,10 @@ const layout = ({ theme = 'rooftop', path, title, desc, body, extraLd = [] }) =>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="${isPh ? '/penthouse/' : '/'}" aria-label="${isPh ? 'Elsie Penthouse home' : 'Elsie Rooftop home'}">
-      <img src="/assets/img/${isPh ? 'logo-script-white' : 'logo-white'}.png" alt="${isPh ? 'Elsie' : 'Elsie Rooftop'}" width="${isPh ? 96 : 96}" height="46">${isPh ? '<span class="brand-sub">Penthouse</span>' : ''}
+      <img src="/assets/img/${isPh ? 'logo-script-white' : 'logo-white'}.png" alt="${isPh ? 'Elsie' : 'Elsie Rooftop'}" width="96" height="46">${isPh ? '<span class="brand-sub">Penthouse</span>' : ''}
     </a>
     <nav class="nav" id="nav" aria-label="${isPh ? 'Penthouse' : 'Main'}">
-      ${NAV[theme].map(([t, h]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('\n      ')}
+      ${NAV[theme].map(([t, h]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('\n      ')}
       ${floors(theme)}
     </nav>
     <div class="head-cta">
@@ -99,11 +99,11 @@ ${body}
       </div>
       <div>
         <h3>Rooftop, floor 25</h3>
-        <ul>${NAV.rooftop.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="/faq/">FAQ</a></li></ul>
+        <ul>${NAV.rooftop.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><a href="/faq/">FAQ</a></li></ul>
       </div>
       <div>
         <h3>Penthouse, floor 24</h3>
-        <ul><li><a href="/penthouse/">Overview</a></li>${NAV.penthouse.slice(1).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="/penthouse/inquire/">Inquire</a></li></ul>
+        <ul><li><a href="/penthouse/">Overview</a></li>${NAV.penthouse.slice(1).map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><a href="/penthouse/inquire/">Inquire</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>
@@ -131,11 +131,10 @@ const pageHead = (h1, lede, image, alt) => image
 
 const pressList = (items) => `<ul class="press-list">${items.map((p) => `<li><span class="pub">${esc(p.pub)}</span><span><a class="t" href="${p.url}" rel="noopener">${esc(p.title)}</a><span class="s">${esc(p.note)}</span></span><span class="when">${p.date}</span></li>`).join('')}</ul>`;
 const faqItems = (items) => items.map(([q, a]) => `<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const inquiryForm = () => `<div class="ts-form">
-  <script src="${V.tripleseatForm.replace(/&/g, '&amp;')}"></script>
+  <script src="${esc(V.tripleseatForm)}"></script>
   <noscript><p>The inquiry form needs JavaScript. Email <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a> or call <a class="link" href="${V.phoneHostHref}">${V.phoneHost}</a> instead.</p></noscript>
   <p class="hint">Replies come through Tripleseat, our event platform. If you have not heard from us within 12 business hours, check your spam folder. If the form does not appear, email <a href="mailto:${V.emailEvents}">${V.emailEvents}</a> or call <a href="${V.phoneHostHref}">${V.phoneHost}</a>.</p>
 </div>`;
@@ -158,8 +157,9 @@ const nightFeatures = () => liveNights().filter((e) => e.feature).map((e) => `
   </div>
 </section>`).join('');
 
-const whatsOnRows = () => whatsOn.map((e) => `<li><span class="n">${e.name}</span><span class="p muted">${e.when}</span><span class="d">${e.note}${e.url ? ` <a class="link" href="${e.url}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
+const whatsOnRows = () => whatsOn.map((e) => `<li><span class="n">${esc(e.name)}</span><span class="p muted">${esc(e.when)}</span><span class="d">${esc(e.note)}${e.url ? ` <a class="link" href="${e.url}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
 
+// Each page() call below registers one page; they are all written to disk at the end of this file.
 const pages = [];
 const page = (p) => pages.push(p);
 
@@ -209,7 +209,7 @@ page({
 <section class="sec">
   <div class="wrap"><div class="sec-head"><h2>Host the unforgettable</h2><p>Five distinct spaces on the roof, plus the Elsie Penthouse on the 24th floor. We host everything from intimate dinners to full-scale weddings.</p></div></div>
   <div class="rail" tabindex="0" aria-label="Event spaces">
-    ${spaces.map((s) => `<article class="card">${frame(s.img, `${s.name} at Elsie Rooftop`, 'r-45', '380px')}<h3>${s.name}</h3><p>${s.note}</p></article>`).join('')}
+    ${spaces.map((s) => `<article class="card">${frame(s.img, `${s.name} at Elsie Rooftop`, 'r-45', '380px')}<h3>${esc(s.name)}</h3><p>${esc(s.note)}</p></article>`).join('')}
   </div>
   <div class="wrap"><div class="actions"><a class="btn" href="/private-events/">Plan an event</a><a class="btn btn-ghost" href="mailto:${V.emailEvents}">Email ${V.emailEvents}</a></div></div>
 </section>
@@ -307,7 +307,7 @@ ${pageHead('About Elsie Rooftop', 'A villa on the roof, named for the woman who 
   <div class="wrap">
     <div class="facts">
       <div><b>25th</b><span>floor of 1412 Broadway, between 39th and 40th Streets</span></div>
-      <div><b>Six</b><span>spaces on the roof, plus the Penthouse on 24</span></div>
+      <div><b>Five</b><span>spaces on the roof, plus the Penthouse on 24</span></div>
       <div><b>All year</b><span>indoor lounge with enclosed, heated terraces</span></div>
       <div><b>7pm</b><span>all ages before, 21 and over after</span></div>
     </div>
@@ -367,7 +367,7 @@ ${pageHead('Host the unforgettable', 'Five spaces on the roof and a full event f
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2>The spaces</h2><p>Book one, combine a few, or take the whole roof. For parties of 8 or more, start with the events team.</p></div>
-    <div class="grid-3">${spaces.map((s) => `<article class="card">${frame(s.img, `${s.name} at Elsie Rooftop`, 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>${s.name}</h3><p>${s.note}</p></article>`).join('')}</div>
+    <div class="grid-3">${spaces.map((s) => `<article class="card">${frame(s.img, `${s.name} at Elsie Rooftop`, 'r-32', '(max-width: 900px) 100vw, 33vw')}<h3>${esc(s.name)}</h3><p>${esc(s.note)}</p></article>`).join('')}</div>
   </div>
 </section>
 ${V.tourUrl ? `<section class="sec sec-alt" id="tour">
@@ -390,7 +390,7 @@ ${V.tourUrl ? `<section class="sec sec-alt" id="tour">
       <p class="lede">Tell us about your event and a member of our sales team will be in touch.</p>
       <p>Events <a class="link" href="${V.phoneHostHref}">${V.phoneHost}</a><br>Email <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a></p>
     </div>
-    ${inquiryForm('Private event inquiry', true)}
+    ${inquiryForm()}
   </div>
 </section>`,
 });
@@ -476,7 +476,7 @@ ${pageHead('Hours and location', `${V.street}, ${V.city}`)}
       <p class="lede">1412 Broadway sits between 39th and 40th Streets, two blocks from Bryant Park.</p>
       <p>Times Sq–42 St and 42 St–Bryant Pk subway stations are each a few minutes' walk. Enter the lobby and take the elevator to the 25th floor. Elsie Penthouse is on 24.</p>
     </div>
-    <iframe class="map" src="${V.mapsEmbed}" title="Map showing Elsie Rooftop at 1412 Broadway" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe class="map" src="${esc(V.mapsEmbed)}" title="Map showing Elsie Rooftop at 1412 Broadway" loading="lazy"></iframe>
   </div>
 </section>
 <section class="sec" id="faq">
@@ -490,7 +490,7 @@ ${pageHead('Hours and location', `${V.street}, ${V.city}`)}
 page({
   path: '/faq/', title: 'Elsie Rooftop FAQ | Hours, Prices, Dress Code and Reservations',
   desc: 'Answers about Elsie Rooftop in Midtown Manhattan: where it is, hours, prices, views, brunch, dress code, age policy, reservations, private events and how to get there.',
-  extraLd: [faqNode(rooftopFaq)],
+  extraLd: [faqLd(rooftopFaq)],
   body: `
 ${pageHead('Questions about Elsie Rooftop', 'Hours, prices, the view, brunch, reservations and getting here.')}
 <section class="sec"><div class="wrap faq-layout">
@@ -670,12 +670,12 @@ ${pageHead('Press', 'Coverage of the Penthouse, and of the Rooftop one floor up.
 page({
   theme: 'penthouse', path: '/penthouse/faq/', title: 'Elsie Penthouse FAQ | Event Space Questions Answered',
   desc: 'Answers about Elsie Penthouse: where it is, what rooms it has, how to book a private event, tickets, age limits, dress code and getting there.',
-  extraLd: [faqNode(allPhFaq)],
+  extraLd: [faqLd(allPhFaq)],
   body: `
 ${pageHead('Questions, answered', 'If yours is not here, ask the events team.')}
 <section class="sec"><div class="wrap faq-layout">
-  <aside><ul>${penthouseFaq.map((g) => `<li><a class="link" href="#${slug(g.group)}">${g.group}</a></li>`).join('')}</ul><p style="margin-top:24px" class="muted">Events ${V.phoneHost}<br>${V.emailEvents}</p></aside>
-  <div>${penthouseFaq.map((g) => `<div class="faq-group" id="${slug(g.group)}"><h2>${g.group}</h2>${faqItems(g.items)}</div>`).join('')}</div>
+  <aside><ul>${penthouseFaq.map((g) => `<li><a class="link" href="#${slug(g.group)}">${esc(g.group)}</a></li>`).join('')}</ul><p style="margin-top:24px" class="muted">Events ${V.phoneHost}<br>${V.emailEvents}</p></aside>
+  <div>${penthouseFaq.map((g) => `<div class="faq-group" id="${slug(g.group)}"><h2>${esc(g.group)}</h2>${faqItems(g.items)}</div>`).join('')}</div>
 </div></section>
 <section class="cta"><div class="wrap"><h2>Still deciding?</h2><div class="actions" style="margin:0"><a class="btn" href="/penthouse/inquire/">Talk to the events team</a></div></div></section>`,
 });
@@ -695,7 +695,7 @@ ${pageHead('Plan your event', 'Share the date, the headcount and what you have i
     </ul>
     <div style="margin-top:32px">${frame('ph-table-drapes', 'A round table set for dinner beside red drapery', 'r-32')}</div>
   </div>
-  ${inquiryForm('Elsie Penthouse inquiry', false)}
+  ${inquiryForm()}
 </div></section>`,
 });
 

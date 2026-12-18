@@ -22,8 +22,6 @@ Edited-19-1.jpg bar-night
 DSC09958.jpg bar-day
 BB3A9322.webp greenhouse-terrace
 BB3A9326.webp garden-banquettes
-BB3A9329.webp ballroom-drapes
-BB3A9330.webp ballroom-lounge
 BB3A9834-scaled.webp terrace-palms
 BB3A9838-scaled.webp lantern
 BB3A9238-scaled.webp disco-ball
@@ -45,12 +43,10 @@ elsie-vibe.webp golden-hour-crowd
 food-39.jpg courtyard
 food1.jpg flatbread
 food5.jpg hummus
-drink1.jpg paloma
 12.jpg chandelier-detail
 2.jpg glass-roof-lounge
 3.jpg palm-lounge
 5.jpg banquette-row
-7.jpg ballroom-wide
 Broadway-Terrace.jpg space-broadway-terrace
 Empire-State-Terrace.jpg space-empire-terrace
 Times-Square-Terrace2.jpg space-times-square-terrace
