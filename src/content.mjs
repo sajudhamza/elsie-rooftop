@@ -308,7 +308,7 @@ export const penthouseNights = [
   { name: 'New Year’s Eve 2027', when: 'Thursday, December 31, 8pm to 4am', url: 'https://www.eventbrite.com/e/new-years-eve-w-live-ball-drop-view-5-hour-open-bar-elsie-penthouse-nyc-tickets-1979618219384?aff=elsie', cta: 'Get tickets',
     note: 'A live view of the ball drop, a five-hour premium open bar, passed hors d’oeuvres and a live guest DJ. Its own ticket, separate from the Rooftop upstairs.',
     until: '2027-01-01T04:00:00-05:00',
-    phone: '(917) 282-7212', phoneHref: 'tel:+19172827212',
+    phone: '(718) 208-3916', phoneHref: 'tel:+17182083916',
     feature: {
       image: 'nye-penthouse-flyer',
       alt: 'Elsie Penthouse NYE 2027 flyer: two hands holding a gold mirror ball. December 31st, Thursday, 8pm. Five-hour premium open bar, two hours of passed hors d’oeuvres, live guest DJ. Elsie Penthouse, 1412 Broadway, New York, NY 10018. 21 and over.',
