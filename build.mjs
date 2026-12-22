@@ -9,7 +9,7 @@ import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, roof
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '15'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '16'; // bump when site.css or site.js changes, so browsers fetch the new file
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // Each floor has its own pop-up: Penthouse pages show the Penthouse one, the rest show the Rooftop one
 const promoAttr = (theme) => {
@@ -133,8 +133,11 @@ const pressList = (items) => `<ul class="press-list">${items.map((p) => `<li><sp
 const faqItems = (items) => items.map(([q, a]) => `<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const inquiryForm = () => `<div class="ts-form">
+// `place` is the name used in the confirmation shown after a lead is sent. Tripleseat's script calls
+// TS.custom_success_callback when it exists, so the wording lives here and not in the Tripleseat account.
+const inquiryForm = (place = 'Elsie Rooftop') => `<div class="ts-form">
   <script src="${esc(V.tripleseatForm)}"></script>
+  <script>if(window.TS){TS.custom_success_callback=function(){var f=document.querySelector((TS.lead_form_embed&&TS.lead_form_embed.form_selector)||'#tripleseat_embed_form')||document.getElementById('tripleseat_embed_form');if(!f)return;var x=document.getElementById('errorExplanation');if(x)x.remove();var d=document.createElement('div');d.className='ts-done';d.id='tsLeadSuccessMessage';d.setAttribute('role','status');d.tabIndex=-1;d.innerHTML=${JSON.stringify(`<h2>Request received!</h2><p>Thank you for your interest in ${esc(place)}! We’ve recorded your request and will get back to you within 24 hours. If you do not receive a response within that timeframe, please be sure to check your spam folder.</p>`)};f.replaceWith(d);var h=d.parentNode.querySelector('.hint');if(h)h.remove();d.scrollIntoView({behavior:'smooth',block:'center'});d.focus({preventScroll:true});};}</script>
   <noscript><p>The inquiry form needs JavaScript. Email <a class="link" href="mailto:${V.emailEvents}">${V.emailEvents}</a> or call <a class="link" href="${V.phoneHostHref}">${V.phoneHost}</a> instead.</p></noscript>
   <p class="hint">Replies come through Tripleseat, our event platform. If you have not heard from us within 12 business hours, check your spam folder. If the form does not appear, email <a href="mailto:${V.emailEvents}">${V.emailEvents}</a> or call <a href="${V.phoneHostHref}">${V.phoneHost}</a>.</p>
 </div>`;
@@ -695,7 +698,7 @@ ${pageHead('Plan your event', 'Share the date, the headcount and what you have i
     </ul>
     <div style="margin-top:32px">${frame('ph-table-drapes', 'A round table set for dinner beside red drapery', 'r-32')}</div>
   </div>
-  ${inquiryForm()}
+  ${inquiryForm('Elsie Penthouse')}
 </div></section>`,
 });
 

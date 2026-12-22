@@ -397,6 +397,10 @@ html.a11y-motion .hero-copy h1 span { opacity: 1; transform: none; }
 .ts-form { background: #fff; color: #14231d; padding: clamp(18px, 3vw, 32px); border: 1px solid #c9c3b3; border-radius: 2px; min-width: 0; overflow-x: auto; }
 .ts-form .hint { font-size: .8125rem; color: #56655e; margin-top: 16px; max-width: none; }
 .ts-form .hint a { color: inherit; }
+/* Shown in place of the form once a lead is sent */
+.ts-done { padding: clamp(8px, 2vw, 20px) 0; outline: none; }
+.ts-done h2 { font: 400 clamp(1.9rem, 4vw, 2.6rem)/1 var(--display); text-transform: uppercase; color: #285c4c; margin: 0 0 14px; }
+.ts-done p { font-size: 1.0625rem; line-height: 1.6; color: #14231d; max-width: 46ch; margin: 0; }
 #tripleseat_embed_form { font: 400 1rem/1.4 var(--text); color: #14231d; }
 #tripleseat_embed_form table { width: 100%; border-collapse: collapse; }
 #tripleseat_embed_form table td { padding: 6px 6px 6px 0; }
