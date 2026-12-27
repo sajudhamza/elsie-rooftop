@@ -9,7 +9,7 @@ import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, roof
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const dims = JSON.parse(readFileSync(join(ROOT, 'src/img-dims.json'), 'utf8'));
-const VER = '16'; // bump when site.css or site.js changes, so browsers fetch the new file
+const VER = '17'; // bump when site.css or site.js changes, so browsers fetch the new file
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // Each floor has its own pop-up: Penthouse pages show the Penthouse one, the rest show the Rooftop one
 const promoAttr = (theme) => {
@@ -129,7 +129,27 @@ const pageHead = (h1, lede, image, alt) => image
   ? `<section class="page-head has-img">${img(image, alt, '100vw', true)}<div class="wrap"><h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div></section>`
   : `<section class="page-head"><div class="wrap"><h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div></section>`;
 
-const pressList = (items) => `<ul class="press-list">${items.map((p) => `<li><span class="pub">${esc(p.pub)}</span><span><a class="t" href="${p.url}" rel="noopener">${esc(p.title)}</a><span class="s">${esc(p.note)}</span></span><span class="when">${p.date}</span></li>`).join('')}</ul>`;
+// Publication logos on the press tiles: [file, width, height, width on the tile in %].
+// Add a line here (and the file in public/assets/img/press/) for a new publication; without one the name is set as text.
+const PRESS_LOGOS = {
+  'Forbes': ['forbes.svg', 200, 54, 60],
+  'amNewYork': ['amny.webp', 520, 144, 60],
+  'BroadwayWorld': ['broadwayworld.webp', 299, 179, 50],
+  'Time Out New York': ['time-out.svg', 102, 56, 48],
+  'Chilled Magazine': ['chilled.webp', 520, 115, 66],
+  'Metropolis': ['metropolis.svg', 703, 179, 60],
+  'Business of Home': ['business-of-home.webp', 500, 217, 54],
+  'UrbanDaddy': ['urbandaddy.svg', 100, 8.4, 74],
+  'The Infatuation': ['infatuation.svg', 1780, 220, 70],
+  'NYC Tourism': ['nyc-tourism.svg', 967, 1000, 30, true], // true: the logo does not spell out the name, so the caption does
+  'The Rooftop Guide': ['rooftop-guide.svg', 755, 752, 34, true],
+  'The Hungry Post': ['hungry-post.webp', 202, 26, 66],
+};
+const pressList = (items) => `<ul class="press-grid">${items.map((p) => {
+  const [file, w, h, pct, named] = PRESS_LOGOS[p.pub] || [];
+  const logo = file ? `<img src="/assets/img/press/${file}" alt="${esc(p.pub)}" width="${Math.round(w)}" height="${Math.round(h)}" style="width:${pct}%" loading="lazy" decoding="async">` : `<span class="pub">${esc(p.pub)}</span>`;
+  return `<li><a href="${p.url}" rel="noopener"><span class="tile">${logo}</span><span class="t">${esc(p.title)}</span><span class="when">${named ? `${esc(p.pub)}, ` : ''}${named && p.date === 'Ongoing' ? 'ongoing' : p.date}</span></a></li>`;
+}).join('')}</ul>`;
 const faqItems = (items) => items.map(([q, a]) => `<details class="qa"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
