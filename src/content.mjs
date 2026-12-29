@@ -338,6 +338,18 @@ export const promo = {
   until: '2027-01-01T04:00:00-05:00',
 };
 
+// New Year's Eve section on the Rooftop home page, right under the hero.
+// It takes itself off the page at `until` (New York time). Set to null to remove it sooner, for example if tables sell out.
+export const homeFeature = {
+  title: 'Tables with a Times Square ball drop view still available!',
+  lede: 'Ring in 2027 at Elsie Rooftop, 25 stories above Broadway. Thursday, December 31, from 8pm.',
+  text: 'Five-hour premium open bar, passed hors d’oeuvres and a champagne toast at midnight.',
+  image: 'disco-ball', alt: 'A gold mirror ball',
+  url: 'https://www.balldrop.com/new-years-eve-elsie-rooftop-nyc',
+  cta: 'Book your table',
+  until: '2027-01-01T00:00:00-05:00',
+};
+
 // Pop-up on the Penthouse pages (everything under /penthouse/). Same rules as the one above.
 // `width` and `height` are the flyer image's size in pixels.
 export const penthousePromo = {

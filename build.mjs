@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, graphFor, menuLd, eventsLd, faqLd, robotsTxt, llmsTxt } from './src/seo.mjs';
-import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, rooftopFaq, penthouseFaq, promo, penthousePromo } from './src/content.mjs';
+import { venue as V, hours, spaces, whatsOn, penthouseNights, menus, press, rooftopFaq, penthouseFaq, promo, penthousePromo, homeFeature } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
@@ -182,6 +182,20 @@ const nightFeatures = () => liveNights().filter((e) => e.feature).map((e) => `
 
 const whatsOnRows = () => whatsOn.map((e) => `<li><span class="n">${esc(e.name)}</span><span class="p muted">${esc(e.when)}</span><span class="d">${esc(e.note)}${e.url ? ` <a class="link" href="${e.url}" rel="noopener">${e.cta || 'Details'}</a>` : ''}</span></li>`).join('');
 
+const homeFeatureBlock = (f) => f && Date.now() < Date.parse(f.until) ? `
+<section class="sec sec-dark" id="new-years-eve" data-until="${f.until}">
+  <div class="wrap split">
+    <div>
+      <h2>${esc(f.title)}</h2>
+      <p class="lede">${esc(f.lede)}</p>
+      <p>${esc(f.text)}</p>
+      <div class="actions"><a class="btn btn-brass" href="${esc(f.url)}" rel="noopener">${esc(f.cta)}</a></div>
+    </div>
+    ${frame(f.image, f.alt, 'r-32', '(max-width: 860px) 100vw, 45vw')}
+  </div>
+</section>
+` : '';
+
 // Each page() call below registers one page; they are all written to disk at the end of this file.
 const pages = [];
 const page = (p) => pages.push(p);
@@ -201,7 +215,7 @@ page({
   <div class="hero-media">${img('bar-chandelier', 'The main bar at Elsie Rooftop under its brass helix chandelier and glass roof', '(max-width: 860px) 100vw, 55vw', true)}<span class="floor-mark" aria-hidden="true"><small>Floor</small>25</span></div>
 </section>
 <div class="status" data-hours="${hoursJson}"><div class="wrap"><span data-status><strong>Open seven days a week.</strong></span><span>${V.street}, ${V.city}</span><a class="link" href="/hours-location/">Hours and directions</a></div></div>
-
+${homeFeatureBlock(homeFeature)}
 <section class="sec">
   <div class="wrap split">
     <div>
